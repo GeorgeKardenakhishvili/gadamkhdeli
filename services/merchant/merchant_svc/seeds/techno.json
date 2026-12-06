@@ -1,0 +1,19 @@
+{
+  "shop_id": "techno",
+  "name": "TechnoPark Tbilisi (MOCK)",
+  "name_ka": "ტექნოპარკი თბილისი (MOCK)",
+  "trusted_by_default": true,
+  "delivery": {"tbilisi_minor": 0, "regions_minor": 1500, "days_tbilisi": 1, "days_regions": 3},
+  "installment_plans": [
+    {"plan_id": "techno-0-12", "provider_name": "TBC განვადება (MOCK)", "months": 12, "down_payment_minor": 0, "monthly_fee_minor": 0, "upfront_fee_minor": 0, "apr_bp": 0, "mandatory_addons": []},
+    {"plan_id": "techno-24", "provider_name": "TBC განვადება (MOCK)", "months": 24, "down_payment_minor": 0, "monthly_fee_minor": 0, "upfront_fee_minor": 0, "apr_bp": 1900, "mandatory_addons": []}
+  ],
+  "products": [
+    {"sku": "TP-LEN-T14-16", "category": "laptop", "brand": "Lenovo", "title_ka": "Lenovo ThinkPad T14 Gen 5, 14\", Intel Core Ultra 5, 16GB RAM, 512GB SSD", "title_en": "Lenovo ThinkPad T14 Gen 5 16GB/512GB", "description_ka": "საქმიანი ლეპტოპი, მყარი კორპუსი, 3 წლიანი გარანტია. იდეალურია ოფისისთვის და დისტანციური სამუშაოსთვის.", "price_minor": 239900, "stock": 7, "specs": {"ram_gb": 16, "storage_gb": 512, "cpu": "Intel Core Ultra 5 125U", "screen_in": 14, "weight_kg": 1.4}, "warranty_months": 36},
+    {"sku": "TP-DELL-L5450", "category": "laptop", "brand": "Dell", "title_ka": "Dell Latitude 5450, 14\", Intel Core Ultra 5, 16GB RAM, 512GB SSD", "title_en": "Dell Latitude 5450 16GB/512GB", "description_ka": "კორპორატიული სერიის ლეპტოპი, ხანგრძლივი ბატარეა, Windows 11 Pro.", "price_minor": 254900, "stock": 4, "specs": {"ram_gb": 16, "storage_gb": 512, "cpu": "Intel Core Ultra 5 135U", "screen_in": 14, "weight_kg": 1.5}, "warranty_months": 24},
+    {"sku": "TP-ASUS-VB15", "category": "laptop", "brand": "ASUS", "title_ka": "ASUS Vivobook 15, Ryzen 5, 8GB RAM, 512GB SSD", "title_en": "ASUS Vivobook 15 8GB/512GB", "description_ka": "ბიუჯეტური ლეპტოპი სწავლისა და ყოველდღიური საქმისთვის.", "price_minor": 149900, "stock": 12, "specs": {"ram_gb": 8, "storage_gb": 512, "cpu": "AMD Ryzen 5 7520U", "screen_in": 15.6, "weight_kg": 1.7}, "warranty_months": 12},
+    {"sku": "TP-MBA-M3", "category": "laptop", "brand": "Apple", "title_ka": "Apple MacBook Air 13\" M3, 16GB RAM, 256GB SSD", "title_en": "MacBook Air 13 M3 16GB/256GB", "description_ka": "მსუბუქი და ჩუმი, 18 საათამდე ბატარეა.", "price_minor": 339900, "stock": 3, "specs": {"ram_gb": 16, "storage_gb": 256, "cpu": "Apple M3", "screen_in": 13.6, "weight_kg": 1.24}, "warranty_months": 12},
+    {"sku": "TP-HP-PB450", "category": "laptop", "brand": "HP", "title_ka": "HP ProBook 450 G10, 15.6\", Core i5, 16GB RAM, 512GB SSD", "title_en": "HP ProBook 450 G10 16GB/512GB", "description_ka": "საიმედო ოფისის ლეპტოპი სრული კლავიატურით.", "price_minor": 219900, "stock": 6, "specs": {"ram_gb": 16, "storage_gb": 512, "cpu": "Intel Core i5-1335U", "screen_in": 15.6, "weight_kg": 1.8}, "warranty_months": 24},
+    {"sku": "TP-LOGI-MX3S", "category": "accessory", "brand": "Logitech", "title_ka": "Logitech MX Master 3S მაუსი", "title_en": "Logitech MX Master 3S mouse", "description_ka": "უსადენო ერგონომიული მაუსი.", "price_minor": 32900, "stock": 20, "specs": {}, "warranty_months": 12}
+  ]
+}

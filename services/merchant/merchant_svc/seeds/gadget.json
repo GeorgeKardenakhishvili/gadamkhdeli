@@ -1,0 +1,18 @@
+{
+  "shop_id": "gadget",
+  "name": "Gadget House (MOCK)",
+  "name_ka": "გაჯეტ ჰაუსი (MOCK)",
+  "trusted_by_default": true,
+  "delivery": {"tbilisi_minor": 900, "regions_minor": 1900, "days_tbilisi": 2, "days_regions": 4},
+  "installment_plans": [
+    {"plan_id": "gadget-0-12-fee", "provider_name": "Bank of Georgia განვადება (MOCK)", "months": 12, "down_payment_minor": 0, "monthly_fee_minor": 2590, "upfront_fee_minor": 0, "apr_bp": 0, "mandatory_addons": [{"code": "INS-12", "title_ka": "ნივთის დაზღვევა 12 თვე", "price_minor": 0}]},
+    {"plan_id": "gadget-6", "provider_name": "Bank of Georgia განვადება (MOCK)", "months": 6, "down_payment_minor": 0, "monthly_fee_minor": 0, "upfront_fee_minor": 4900, "apr_bp": 0, "mandatory_addons": []}
+  ],
+  "products": [
+    {"sku": "GH-LEN-T14-16", "category": "laptop", "brand": "Lenovo", "title_ka": "Lenovo ThinkPad T14 Gen 5 — 16GB / 512GB, Core Ultra 5", "title_en": "Lenovo ThinkPad T14 Gen 5 16GB/512GB", "description_ka": "0% განვადება 12 თვით! ოფიციალური გარანტია.", "price_minor": 229900, "stock": 5, "specs": {"ram_gb": 16, "storage_gb": 512, "cpu": "Intel Core Ultra 5 125U", "screen_in": 14, "weight_kg": 1.4}, "warranty_months": 24},
+    {"sku": "GH-ACER-SW14", "category": "laptop", "brand": "Acer", "title_ka": "Acer Swift Go 14, Core Ultra 7, 16GB RAM, 1TB SSD", "title_en": "Acer Swift Go 14 16GB/1TB", "description_ka": "OLED ეკრანი, მსუბუქი ალუმინის კორპუსი.", "price_minor": 279900, "stock": 3, "specs": {"ram_gb": 16, "storage_gb": 1024, "cpu": "Intel Core Ultra 7 155H", "screen_in": 14, "weight_kg": 1.3}, "warranty_months": 24},
+    {"sku": "GH-HP-PB450", "category": "laptop", "brand": "HP", "title_ka": "HP ProBook 450 G10 — 16GB / 512GB", "title_en": "HP ProBook 450 G10 16GB/512GB", "description_ka": "ოფისის ლეპტოპი, Windows 11 Pro.", "price_minor": 214900, "stock": 8, "specs": {"ram_gb": 16, "storage_gb": 512, "cpu": "Intel Core i5-1335U", "screen_in": 15.6, "weight_kg": 1.8}, "warranty_months": 12},
+    {"sku": "GH-LEN-IP5", "category": "laptop", "brand": "Lenovo", "title_ka": "Lenovo IdeaPad Slim 5, Ryzen 7, 16GB RAM, 512GB SSD", "title_en": "Lenovo IdeaPad Slim 5 16GB/512GB", "description_ka": "ძლიერი და მსუბუქი ლეპტოპი ყოველდღიური სამუშაოსთვის.", "price_minor": 199900, "stock": 9, "specs": {"ram_gb": 16, "storage_gb": 512, "cpu": "AMD Ryzen 7 8845HS", "screen_in": 14, "weight_kg": 1.46}, "warranty_months": 24},
+    {"sku": "GH-DELL-XPS13", "category": "laptop", "brand": "Dell", "title_ka": "Dell XPS 13, Core Ultra 7, 16GB RAM, 512GB SSD", "title_en": "Dell XPS 13 16GB/512GB", "description_ka": "პრემიუმ ულტრაბუქი.", "price_minor": 389900, "stock": 2, "specs": {"ram_gb": 16, "storage_gb": 512, "cpu": "Intel Core Ultra 7 155H", "screen_in": 13.4, "weight_kg": 1.19}, "warranty_months": 24}
+  ]
+}

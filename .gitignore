@@ -1,0 +1,35 @@
+.env
+.env.*
+!.env.example
+secrets/
+*.db
+.claude/state/
+.claude/settings.local.json
+node_modules/
+.venv/
+__pycache__/
+.next/
+.data/
+web/test-results/
+web/playwright-report/
+.pytest_cache/
+.ruff_cache/
+
+# demo photos (not ours to publish)
+demo/photos/
+
+# internal AI-workflow files (kept locally, not published)
+CLAUDE.md
+KIT_README.md
+.claude/
+docs/HANDOFF.md
+docs/STATE.md
+docs/TASK.md
+docs/REQUIREMENTS.md
+docs/BUILD_BRIEF.md
+docs/templates/
+*.pdf
+
+# presenter-only docs (kept locally)
+docs/DEMO_SCRIPT.md
+docs/DECISIONS.md

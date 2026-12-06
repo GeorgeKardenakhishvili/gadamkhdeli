@@ -1,0 +1,81 @@
+[project]
+name = "gadamkhdeli"
+version = "0.1.0"
+description = "Georgian agentic shopping assistant — UCP merchants, AP2 mandates, Flitt payments"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "contracts",
+  "merchant",
+  "agent",
+  "control",
+  "firewall",
+  "payments",
+  "postpurchase",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+contracts = { workspace = true }
+merchant = { workspace = true }
+agent = { workspace = true }
+control = { workspace = true }
+firewall = { workspace = true }
+payments = { workspace = true }
+postpurchase = { workspace = true }
+
+[tool.uv.workspace]
+members = ["contracts", "services/*"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "respx>=0.21",
+  "httpx>=0.27",
+  "ruff>=0.8",
+  "pyright>=1.1.390",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["web", ".venv", ".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "ASYNC", "RUF", "SIM", "PT"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["contracts", "merchant_svc", "agent_svc", "control_svc", "firewall_svc", "payments_svc", "postpurchase_svc"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S311", "N802"]
+"tests/**" = ["S105", "S106", "S311", "N802"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+pythonVersion = "3.12"
+exclude = ["web", ".venv", "**/node_modules", "**/__pycache__"]
+venvPath = "."
+venv = ".venv"
+executionEnvironments = [
+  { root = "contracts" },
+  { root = "services/merchant" },
+  { root = "services/agent" },
+  { root = "services/control" },
+  { root = "services/firewall" },
+  { root = "services/payments" },
+  { root = "services/postpurchase" },
+  { root = "tests", extraPaths = ["."] },
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--import-mode=importlib"
+markers = [
+  "sandbox: hits the live Flitt test-mode API (needs network)",
+  "llm: hits the live Anthropic API (needs ANTHROPIC_API_KEY)",
+]

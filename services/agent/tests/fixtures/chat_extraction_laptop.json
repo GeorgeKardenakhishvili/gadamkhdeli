@@ -1,0 +1,11 @@
+{
+  "message": "მინდა სამუშაო ლეპტოპი 2500 ₾-მდე, განვადებით მაქსიმუმ 12 თვე",
+  "model_output": {
+    "category": "laptop",
+    "requested_item": "სამუშაო ლეპტოპი",
+    "budget_gel": "2500",
+    "max_installment_months": 12,
+    "mode": "buy_now",
+    "watch_days": null
+  }
+}

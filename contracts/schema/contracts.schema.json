@@ -1,0 +1,7272 @@
+{
+  "$defs": {
+    "ActionProposal": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "cart": {
+            "contents": {
+              "cart_expiry": "2026-12-05T10:15:00Z",
+              "checkout_id": "co-1",
+              "id": "cart-1",
+              "installment_plan": null,
+              "line_items": [
+                {
+                  "addon_id": null,
+                  "kind": "product",
+                  "line_id": "l1",
+                  "quantity": 1,
+                  "sku": "lap-1",
+                  "title_ka": "ლეპტოპი",
+                  "unit_price": {
+                    "amount_minor": 250000,
+                    "currency": "GEL"
+                  }
+                }
+              ],
+              "merchant_id": "shop-1",
+              "merchant_name": "Mtatsminda Tech (MOCK)",
+              "payment_request": {
+                "items": [
+                  {
+                    "amount": {
+                      "amount_minor": 250000,
+                      "currency": "GEL"
+                    },
+                    "label": "ლეპტოპი"
+                  }
+                ],
+                "total": {
+                  "amount_minor": 250000,
+                  "currency": "GEL"
+                }
+              },
+              "user_cart_confirmation_required": false
+            },
+            "key_id": "shop-1-k1",
+            "merchant_authorization": "c2lnbmF0dXJlLWV4YW1wbGU"
+          },
+          "catalog_snapshot": [
+            {
+              "addons": [
+                {
+                  "addon_id": "ins-1",
+                  "kind": "insurance",
+                  "mandatory": false,
+                  "price": {
+                    "amount_minor": 12000,
+                    "currency": "GEL"
+                  },
+                  "title_ka": "დაზღვევა 12 თვე"
+                }
+              ],
+              "category": "laptops",
+              "delivery": {
+                "amount_minor": 1500,
+                "currency": "GEL"
+              },
+              "description_ka": "სამუშაო ლეპტოპი 16GB RAM",
+              "ext": {
+                "ge.gadamkhdeli.installments": [
+                  {
+                    "apr_bp": 0,
+                    "down_payment_minor": 0,
+                    "mandatory_addons": [],
+                    "monthly_fee_minor": 2500,
+                    "months": 12,
+                    "plan_id": "bnpl-12",
+                    "provider_name": "BnplRailMOCK",
+                    "upfront_fee_minor": 1000
+                  }
+                ]
+              },
+              "in_stock": true,
+              "merchant_id": "shop-1",
+              "price": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              },
+              "sku": "lap-1",
+              "specs": {
+                "ram_gb": "16"
+              },
+              "title_ka": "ლეპტოპი"
+            }
+          ],
+          "intent": {
+            "allow_installments": true,
+            "budget_max": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "categories": [
+              "laptops"
+            ],
+            "created_at": "2026-12-05T10:00:00Z",
+            "id": "int-1",
+            "intent_expiry": "2026-12-06T10:00:00Z",
+            "max_installment_months": 12,
+            "max_quantity": 1,
+            "merchants": [],
+            "mode": "buy_now",
+            "natural_language_description": "სამუშაო ლეპტოპი 2500 ₾-მდე",
+            "requires_refundability": true,
+            "skus": [],
+            "user_cart_confirmation_required": false,
+            "user_id": "demo-user",
+            "user_signature": {
+              "key_id": "k-1",
+              "signature": "c2lnbmF0dXJlLWV4YW1wbGU"
+            },
+            "watch": null
+          },
+          "requested_checkout": {
+            "addon_ids": [],
+            "installment_plan_id": null,
+            "line_items": [
+              {
+                "qty": 1,
+                "sku": "lap-1"
+              }
+            ]
+          },
+          "true_cost": {
+            "addons": [
+              {
+                "addon_id": "ins-1",
+                "amount": {
+                  "amount_minor": 12000,
+                  "currency": "GEL"
+                },
+                "mandatory": true,
+                "title_ka": "დაზღვევა"
+              }
+            ],
+            "addons_total": {
+              "amount_minor": 12000,
+              "currency": "GEL"
+            },
+            "cash_part": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "delivery": {
+              "amount_minor": 1500,
+              "currency": "GEL"
+            },
+            "financing": null,
+            "financing_cost": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "flitt_charge": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "items_total": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "quantity": 1,
+            "true_cost": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "unit_price": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "cart": {
+          "$ref": "#/$defs/CartMandate"
+        },
+        "catalog_snapshot": {
+          "items": {
+            "$ref": "#/$defs/Product"
+          },
+          "type": "array"
+        },
+        "intent": {
+          "$ref": "#/$defs/IntentMandate"
+        },
+        "requested_checkout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckoutCreate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The agent's own CheckoutCreate, for the cart-vs-request diff"
+        },
+        "true_cost": {
+          "$ref": "#/$defs/TrueCostBreakdown"
+        }
+      },
+      "required": [
+        "intent",
+        "cart",
+        "catalog_snapshot",
+        "true_cost"
+      ],
+      "title": "ActionProposal",
+      "type": "object"
+    },
+    "ActionVerdict": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "confidence": 0.95,
+          "findings": [],
+          "rule_version": "fw-1",
+          "verdict": "allow"
+        }
+      ],
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "type": "array"
+        },
+        "rule_version": {
+          "default": "",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/ActionVerdictValue"
+        }
+      },
+      "required": [
+        "verdict",
+        "confidence"
+      ],
+      "title": "ActionVerdict",
+      "type": "object"
+    },
+    "ActionVerdictValue": {
+      "enum": [
+        "allow",
+        "escalate",
+        "block"
+      ],
+      "title": "ActionVerdictValue",
+      "type": "string"
+    },
+    "Addon": {
+      "additionalProperties": false,
+      "description": "An optional or mandatory add-on sold with a product (price is per unit).",
+      "examples": [
+        {
+          "addon_id": "ins-1",
+          "kind": "insurance",
+          "mandatory": false,
+          "price": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "title_ka": "დაზღვევა 12 თვე"
+        }
+      ],
+      "properties": {
+        "addon_id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/AddonKind"
+        },
+        "mandatory": {
+          "default": false,
+          "type": "boolean"
+        },
+        "price": {
+          "$ref": "#/$defs/Money"
+        },
+        "title_ka": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "addon_id",
+        "title_ka",
+        "price"
+      ],
+      "title": "Addon",
+      "type": "object"
+    },
+    "AddonCharge": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "addon_id": "ins-1",
+          "amount": {
+            "amount_minor": 12000,
+            "currency": "GEL"
+          },
+          "mandatory": true,
+          "title_ka": "დაზღვევა"
+        }
+      ],
+      "properties": {
+        "addon_id": {
+          "type": "string"
+        },
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "title_ka": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "addon_id",
+        "title_ka",
+        "amount",
+        "mandatory"
+      ],
+      "title": "AddonCharge",
+      "type": "object"
+    },
+    "AddonKind": {
+      "enum": [
+        "insurance",
+        "warranty",
+        "accessory",
+        "other"
+      ],
+      "title": "AddonKind",
+      "type": "string"
+    },
+    "Approval": {
+      "additionalProperties": false,
+      "description": "User-signed record bound to the exact subject hash (a changed cart invalidates it).",
+      "examples": [
+        {
+          "approval_id": "apr-1",
+          "decided_at": "2026-12-05T10:00:00Z",
+          "decision": "approved",
+          "reasons": [
+            "R-APP-1"
+          ],
+          "subject_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "subject_type": "purchase",
+          "user_id": "demo-user",
+          "user_signature": {
+            "key_id": "k-1",
+            "signature": "c2lnbmF0dXJlLWV4YW1wbGU"
+          }
+        }
+      ],
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "decided_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ApprovalDecisionValue"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "subject_hash": {
+          "type": "string"
+        },
+        "subject_type": {
+          "$ref": "#/$defs/ApprovalSubjectType"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "user_signature": {
+          "$ref": "#/$defs/UserSignature"
+        }
+      },
+      "required": [
+        "approval_id",
+        "subject_type",
+        "subject_hash",
+        "decision",
+        "decided_at",
+        "user_id",
+        "user_signature"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "ApprovalDecision": {
+      "additionalProperties": false,
+      "description": "Request body for POST /v1/approvals/{id}/decision.",
+      "examples": [
+        {
+          "decided_at": "2026-12-05T10:00:00Z",
+          "decision": "approved",
+          "key_id": "k-1",
+          "signature": "c2lnbmF0dXJlLWV4YW1wbGU"
+        }
+      ],
+      "properties": {
+        "decided_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ApprovalDecisionValue"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "decided_at",
+        "signature",
+        "key_id"
+      ],
+      "title": "ApprovalDecision",
+      "type": "object"
+    },
+    "ApprovalDecisionValue": {
+      "enum": [
+        "approved",
+        "rejected"
+      ],
+      "title": "ApprovalDecisionValue",
+      "type": "string"
+    },
+    "ApprovalKind": {
+      "enum": [
+        "purchase",
+        "refund",
+        "merchant"
+      ],
+      "title": "ApprovalKind",
+      "type": "string"
+    },
+    "ApprovalRequest": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "created_at": "2026-12-05T10:00:00Z",
+          "diff": [
+            {
+              "cart": "2640.00 GEL",
+              "field": "true_cost",
+              "intent": "2500.00 GEL",
+              "ok": false
+            }
+          ],
+          "expires_at": "2026-12-05T10:15:00Z",
+          "id": "apr-1",
+          "kind": "purchase",
+          "purchase_id": "pur-1",
+          "reasons": [
+            {
+              "evidence": {},
+              "message_ka": "ბიუჯეტს 140 ₾-ით აჭარბებს",
+              "outcome": "approve",
+              "rule_id": "R-APP-1"
+            }
+          ],
+          "status": "pending",
+          "subject_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "true_cost": {
+            "addons": [
+              {
+                "addon_id": "ins-1",
+                "amount": {
+                  "amount_minor": 12000,
+                  "currency": "GEL"
+                },
+                "mandatory": true,
+                "title_ka": "დაზღვევა"
+              }
+            ],
+            "addons_total": {
+              "amount_minor": 12000,
+              "currency": "GEL"
+            },
+            "cash_part": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "delivery": {
+              "amount_minor": 1500,
+              "currency": "GEL"
+            },
+            "financing": null,
+            "financing_cost": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "flitt_charge": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "items_total": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "quantity": 1,
+            "true_cost": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "unit_price": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "diff": {
+          "items": {
+            "$ref": "#/$defs/DiffLine"
+          },
+          "type": "array"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ApprovalKind"
+        },
+        "purchase_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/RuleHit"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ApprovalStatus"
+        },
+        "subject_hash": {
+          "description": "Hash the user signature must bind to (cart hash)",
+          "type": "string"
+        },
+        "true_cost": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TrueCostBreakdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "subject_hash",
+        "created_at",
+        "expires_at"
+      ],
+      "title": "ApprovalRequest",
+      "type": "object"
+    },
+    "ApprovalSigningPayload": {
+      "additionalProperties": false,
+      "description": "Exactly what the user's key signs for an approval.",
+      "examples": [
+        {
+          "approval_id": "apr-1",
+          "decided_at": "2026-12-05T10:00:00Z",
+          "decision": "approved",
+          "subject_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "subject_type": "purchase"
+        }
+      ],
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "decided_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ApprovalDecisionValue"
+        },
+        "subject_hash": {
+          "description": "cart_mandate_hash for purchases",
+          "type": "string"
+        },
+        "subject_type": {
+          "$ref": "#/$defs/ApprovalSubjectType"
+        }
+      },
+      "required": [
+        "approval_id",
+        "subject_type",
+        "subject_hash",
+        "decision",
+        "decided_at"
+      ],
+      "title": "ApprovalSigningPayload",
+      "type": "object"
+    },
+    "ApprovalStatus": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    },
+    "ApprovalSubjectType": {
+      "enum": [
+        "purchase",
+        "refund",
+        "merchant"
+      ],
+      "title": "ApprovalSubjectType",
+      "type": "string"
+    },
+    "AssessmentStatus": {
+      "enum": [
+        "ok",
+        "unavailable"
+      ],
+      "title": "AssessmentStatus",
+      "type": "string"
+    },
+    "AuditEvent": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "actor": "agent",
+          "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "payload": {
+            "args_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "tool": "search_shops"
+          },
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "seq": 1,
+          "trace_id": "4bf92f3577b34da6",
+          "ts": "2026-12-05T10:00:00Z",
+          "type": "tool_call"
+        }
+      ],
+      "properties": {
+        "actor": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "prev_hash": {
+          "type": "string"
+        },
+        "seq": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ts": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/AuditEventType"
+        }
+      },
+      "required": [
+        "seq",
+        "ts",
+        "actor",
+        "type",
+        "prev_hash",
+        "hash"
+      ],
+      "title": "AuditEvent",
+      "type": "object"
+    },
+    "AuditEventIn": {
+      "additionalProperties": false,
+      "description": "Posted by services to control. ``payload`` must be JSON with integers only.",
+      "examples": [
+        {
+          "actor": "agent",
+          "payload": {
+            "args_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "tool": "search_shops"
+          },
+          "trace_id": "4bf92f3577b34da6",
+          "type": "tool_call"
+        }
+      ],
+      "properties": {
+        "actor": {
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "$ref": "#/$defs/AuditEventType"
+        }
+      },
+      "required": [
+        "actor",
+        "type"
+      ],
+      "title": "AuditEventIn",
+      "type": "object"
+    },
+    "AuditEventType": {
+      "enum": [
+        "service_call",
+        "run_started",
+        "run_finished",
+        "run_exhausted",
+        "agent_step",
+        "tool_call",
+        "firewall_verdict",
+        "firewall_block",
+        "key_registered",
+        "intent_created",
+        "intent_signed",
+        "intent_revoked",
+        "purchase_requested",
+        "policy_decision",
+        "approval_requested",
+        "approval_decided",
+        "payment_mandate_issued",
+        "hold_mandate_issued",
+        "hold_event",
+        "payment_created",
+        "payment_event",
+        "callback_received",
+        "callback_duplicate",
+        "callback_forged",
+        "mandate_replay",
+        "checkout_completed",
+        "checkout_canceled",
+        "merchant_flagged",
+        "order_watch_created",
+        "claim_filed",
+        "refund_requested",
+        "refund_decided",
+        "refund_executed",
+        "other"
+      ],
+      "title": "AuditEventType",
+      "type": "string"
+    },
+    "AuditRef": {
+      "additionalProperties": false,
+      "description": "Pointer into control's hash-chained audit log (verify with /audit/verify).",
+      "examples": [
+        {
+          "event": "",
+          "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "seq": 42,
+          "type": "claim_filed"
+        }
+      ],
+      "properties": {
+        "event": {
+          "default": "",
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "seq": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "hash",
+        "type"
+      ],
+      "title": "AuditRef",
+      "type": "object"
+    },
+    "AuditVerifyResult": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "first_bad_seq": null,
+          "length": 42,
+          "ok": true
+        }
+      ],
+      "properties": {
+        "first_bad_seq": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "length": {
+          "type": "integer"
+        },
+        "ok": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ok",
+        "length"
+      ],
+      "title": "AuditVerifyResult",
+      "type": "object"
+    },
+    "CartContents": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "cart_expiry": "2026-12-05T10:15:00Z",
+          "checkout_id": "co-1",
+          "id": "cart-1",
+          "installment_plan": null,
+          "line_items": [
+            {
+              "addon_id": null,
+              "kind": "product",
+              "line_id": "l1",
+              "quantity": 1,
+              "sku": "lap-1",
+              "title_ka": "ლეპტოპი",
+              "unit_price": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              }
+            }
+          ],
+          "merchant_id": "shop-1",
+          "merchant_name": "Mtatsminda Tech (MOCK)",
+          "payment_request": {
+            "items": [
+              {
+                "amount": {
+                  "amount_minor": 250000,
+                  "currency": "GEL"
+                },
+                "label": "ლეპტოპი"
+              }
+            ],
+            "total": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            }
+          },
+          "user_cart_confirmation_required": false
+        }
+      ],
+      "properties": {
+        "cart_expiry": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "checkout_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "installment_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InstallmentOffer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "line_items": {
+          "items": {
+            "$ref": "#/$defs/LineItem"
+          },
+          "type": "array"
+        },
+        "merchant_id": {
+          "type": "string"
+        },
+        "merchant_name": {
+          "type": "string"
+        },
+        "payment_request": {
+          "$ref": "#/$defs/PaymentRequest"
+        },
+        "user_cart_confirmation_required": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "checkout_id",
+        "merchant_id",
+        "merchant_name",
+        "line_items",
+        "payment_request",
+        "cart_expiry"
+      ],
+      "title": "CartContents",
+      "type": "object"
+    },
+    "CartMandate": {
+      "additionalProperties": false,
+      "description": "Merchant-signed cart. Any checkout change produces a new one.",
+      "examples": [
+        {
+          "contents": {
+            "cart_expiry": "2026-12-05T10:15:00Z",
+            "checkout_id": "co-1",
+            "id": "cart-1",
+            "installment_plan": null,
+            "line_items": [
+              {
+                "addon_id": null,
+                "kind": "product",
+                "line_id": "l1",
+                "quantity": 1,
+                "sku": "lap-1",
+                "title_ka": "ლეპტოპი",
+                "unit_price": {
+                  "amount_minor": 250000,
+                  "currency": "GEL"
+                }
+              }
+            ],
+            "merchant_id": "shop-1",
+            "merchant_name": "Mtatsminda Tech (MOCK)",
+            "payment_request": {
+              "items": [
+                {
+                  "amount": {
+                    "amount_minor": 250000,
+                    "currency": "GEL"
+                  },
+                  "label": "ლეპტოპი"
+                }
+              ],
+              "total": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              }
+            },
+            "user_cart_confirmation_required": false
+          },
+          "key_id": "shop-1-k1",
+          "merchant_authorization": "c2lnbmF0dXJlLWV4YW1wbGU"
+        }
+      ],
+      "properties": {
+        "contents": {
+          "$ref": "#/$defs/CartContents"
+        },
+        "key_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "merchant_authorization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "contents"
+      ],
+      "title": "CartMandate",
+      "type": "object"
+    },
+    "CatalogQuery": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "category": "laptops",
+          "limit": 10,
+          "max_price_minor": 250000,
+          "query": "ლეპტოპი"
+        }
+      ],
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "limit": {
+          "default": 10,
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_price_minor": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "CatalogQuery",
+      "type": "object"
+    },
+    "CatalogSearchResult": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "items": [
+            {
+              "category": "laptops",
+              "in_stock": true,
+              "merchant_id": "shop-1",
+              "price": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              },
+              "sku": "lap-1",
+              "title_ka": "ლეპტოპი"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ProductSummary"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "CatalogSearchResult",
+      "type": "object"
+    },
+    "ChatReply": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "intent_draft": {
+            "allow_installments": true,
+            "budget_max": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "categories": [
+              "laptops"
+            ],
+            "intent_expiry": "2026-12-06T10:00:00Z",
+            "max_installment_months": 12,
+            "max_quantity": 1,
+            "merchants": [],
+            "mode": "buy_now",
+            "natural_language_description": "სამუშაო ლეპტოპი 2500 ₾-მდე",
+            "requires_refundability": true,
+            "skus": [],
+            "user_cart_confirmation_required": false,
+            "watch": null
+          },
+          "text_ka": "გავიგე, ხელმოწერა გჭირდებათ."
+        }
+      ],
+      "properties": {
+        "intent_draft": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IntentDraft"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "intent_mandate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text_ka": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text_ka"
+      ],
+      "title": "ChatReply",
+      "type": "object"
+    },
+    "ChatTurn": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "message": "მინდა სამუშაო ლეპტოპი 2500 ₾-მდე",
+          "session_id": "s-1"
+        }
+      ],
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "message"
+      ],
+      "title": "ChatTurn",
+      "type": "object"
+    },
+    "CheckoutCreate": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "addon_ids": [],
+          "installment_plan_id": null,
+          "line_items": [
+            {
+              "qty": 1,
+              "sku": "lap-1"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "addon_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "installment_plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "line_items": {
+          "items": {
+            "$ref": "#/$defs/LineItemRequest"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "line_items"
+      ],
+      "title": "CheckoutCreate",
+      "type": "object"
+    },
+    "CheckoutSession": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "cart_mandate": {
+            "contents": {
+              "cart_expiry": "2026-12-05T10:15:00Z",
+              "checkout_id": "co-1",
+              "id": "cart-1",
+              "installment_plan": null,
+              "line_items": [
+                {
+                  "addon_id": null,
+                  "kind": "product",
+                  "line_id": "l1",
+                  "quantity": 1,
+                  "sku": "lap-1",
+                  "title_ka": "ლეპტოპი",
+                  "unit_price": {
+                    "amount_minor": 250000,
+                    "currency": "GEL"
+                  }
+                }
+              ],
+              "merchant_id": "shop-1",
+              "merchant_name": "Mtatsminda Tech (MOCK)",
+              "payment_request": {
+                "items": [
+                  {
+                    "amount": {
+                      "amount_minor": 250000,
+                      "currency": "GEL"
+                    },
+                    "label": "ლეპტოპი"
+                  }
+                ],
+                "total": {
+                  "amount_minor": 250000,
+                  "currency": "GEL"
+                }
+              },
+              "user_cart_confirmation_required": false
+            },
+            "key_id": "shop-1-k1",
+            "merchant_authorization": "c2lnbmF0dXJlLWV4YW1wbGU"
+          },
+          "created_at": "2026-12-05T10:00:00Z",
+          "expires_at": "2026-12-05T10:15:00Z",
+          "id": "co-1",
+          "installment_plan": null,
+          "line_items": [
+            {
+              "addon_id": null,
+              "kind": "product",
+              "line_id": "l1",
+              "quantity": 1,
+              "sku": "lap-1",
+              "title_ka": "ლეპტოპი",
+              "unit_price": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              }
+            }
+          ],
+          "merchant_id": "shop-1",
+          "order_id": null,
+          "status": "incomplete",
+          "totals": {
+            "addons_total": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "delivery_total": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "items_total": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "total": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "cart_mandate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CartMandate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "installment_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InstallmentOffer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "line_items": {
+          "items": {
+            "$ref": "#/$defs/LineItem"
+          },
+          "type": "array"
+        },
+        "merchant_id": {
+          "type": "string"
+        },
+        "order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "$ref": "#/$defs/CheckoutStatus"
+        },
+        "totals": {
+          "$ref": "#/$defs/CheckoutTotals"
+        }
+      },
+      "required": [
+        "id",
+        "merchant_id",
+        "status",
+        "line_items",
+        "totals",
+        "expires_at",
+        "created_at"
+      ],
+      "title": "CheckoutSession",
+      "type": "object"
+    },
+    "CheckoutStatus": {
+      "enum": [
+        "incomplete",
+        "complete_in_progress",
+        "completed",
+        "canceled"
+      ],
+      "title": "CheckoutStatus",
+      "type": "string"
+    },
+    "CheckoutTotals": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "addons_total": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "delivery_total": {
+            "amount_minor": 1500,
+            "currency": "GEL"
+          },
+          "items_total": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "total": {
+            "amount_minor": 251500,
+            "currency": "GEL"
+          }
+        }
+      ],
+      "properties": {
+        "addons_total": {
+          "$ref": "#/$defs/Money"
+        },
+        "delivery_total": {
+          "$ref": "#/$defs/Money"
+        },
+        "items_total": {
+          "$ref": "#/$defs/Money"
+        },
+        "total": {
+          "$ref": "#/$defs/Money"
+        }
+      },
+      "required": [
+        "items_total",
+        "addons_total",
+        "delivery_total",
+        "total"
+      ],
+      "title": "CheckoutTotals",
+      "type": "object"
+    },
+    "CheckoutUpdate": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "addon_ids": [],
+          "installment_plan_id": null,
+          "line_items": null
+        }
+      ],
+      "properties": {
+        "addon_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "installment_plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "line_items": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LineItemRequest"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "CheckoutUpdate",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "assessment": {
+            "assessed_at": "2026-12-05T10:00:00Z",
+            "damage_confidence": 90,
+            "damage_type": "screen_crack",
+            "damage_visible": true,
+            "error": null,
+            "match_confidence": 92,
+            "matches_order": true,
+            "model": "gpt-5.5",
+            "status": "ok",
+            "summary_ka": "ფოტოზე ჩანს შეკვეთილი ლეპტოპი გატეხილი ეკრანით.",
+            "text_in_image": ""
+          },
+          "claim_id": "clm-1",
+          "created_at": "2026-12-05T10:00:00Z",
+          "kind": "damaged",
+          "order_id": "ord-1",
+          "refund_request_id": null,
+          "review_reason": null,
+          "routing_reasons": [],
+          "screening": {
+            "checked": true,
+            "clean": false,
+            "image_text_flagged": true,
+            "note_flagged": false,
+            "rule_ids": [
+              "FW-INJ-3"
+            ],
+            "summary_flagged": false
+          },
+          "status": "awaiting_store",
+          "store_claim_id": "sc-1",
+          "store_reason_ka": null,
+          "updated_at": "2026-12-05T10:00:00Z"
+        }
+      ],
+      "properties": {
+        "assessment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimAssessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "claim_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClaimKind"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "refund_request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "control's refund_id"
+        },
+        "review_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "routing_reasons": {
+          "description": "control's rule hits (why it auto-refunded or routed)",
+          "items": {
+            "$ref": "#/$defs/RuleHit"
+          },
+          "type": "array"
+        },
+        "screening": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimScreening"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "$ref": "#/$defs/ClaimStatus"
+        },
+        "store_claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "store_reason_ka": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "the store's dispute reason"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "claim_id",
+        "order_id",
+        "kind",
+        "status",
+        "created_at"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimAssessment": {
+      "additionalProperties": false,
+      "description": "Vision triage of a claim photo. ADVISORY and UNTRUSTED: control's deterministic rules\ndecide. Confidences are integer percent (0-100; the audit chain rejects floats).\n``text_in_image`` and ``summary_ka`` are model output derived from the photo: they are\nscreened by the firewall and never used as instructions.",
+      "examples": [
+        {
+          "assessed_at": "2026-12-05T10:00:00Z",
+          "damage_confidence": 90,
+          "damage_type": "screen_crack",
+          "damage_visible": true,
+          "error": null,
+          "match_confidence": 92,
+          "matches_order": true,
+          "model": "gpt-5.5",
+          "status": "ok",
+          "summary_ka": "ფოტოზე ჩანს შეკვეთილი ლეპტოპი გატეხილი ეკრანით.",
+          "text_in_image": ""
+        }
+      ],
+      "properties": {
+        "assessed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "damage_confidence": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "damage_type": {
+          "$ref": "#/$defs/DamageType"
+        },
+        "damage_visible": {
+          "default": false,
+          "type": "boolean"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "match_confidence": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "matches_order": {
+          "default": false,
+          "type": "boolean"
+        },
+        "model": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/AssessmentStatus"
+        },
+        "summary_ka": {
+          "default": "",
+          "maxLength": 1000,
+          "type": "string"
+        },
+        "text_in_image": {
+          "default": "",
+          "maxLength": 1000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "model",
+        "assessed_at"
+      ],
+      "title": "ClaimAssessment",
+      "type": "object"
+    },
+    "ClaimCreate": {
+      "additionalProperties": false,
+      "description": "Form fields of POST /v1/claims (the photo travels as multipart).",
+      "examples": [
+        {
+          "kind": "damaged",
+          "note_ka": "ეკრანი გატეხილია",
+          "order_id": "ord-1"
+        }
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ClaimKind"
+        },
+        "note_ka": {
+          "default": "",
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "title": "ClaimCreate",
+      "type": "object"
+    },
+    "ClaimEvidence": {
+      "additionalProperties": false,
+      "description": "Postpurchase -> shop (MCP tool submit_claim): the photo plus the dispute packet.\n\nThe photo is forwarded as uploaded (sniffed PNG/JPEG/WEBP, size-capped). note_flagged: the\nfirewall judged the note suspicious OR could not check it (fail closed).",
+      "examples": [
+        {
+          "claim_id": "clm-1",
+          "delivery_events": [
+            {
+              "at": "2026-12-05T10:00:00Z",
+              "note": "",
+              "status": "delivered"
+            }
+          ],
+          "delivery_status": "delivered",
+          "filed_at": "2026-12-05T10:00:00Z",
+          "kind": "damaged",
+          "note_flagged": false,
+          "note_ka": "ეკრანი გატეხილია",
+          "order_id": "ord-1",
+          "packet": {
+            "assessment": {
+              "assessed_at": "2026-12-05T10:00:00Z",
+              "damage_confidence": 90,
+              "damage_type": "screen_crack",
+              "damage_visible": true,
+              "error": null,
+              "match_confidence": 92,
+              "matches_order": true,
+              "model": "gpt-5.5",
+              "status": "ok",
+              "summary_ka": "ფოტოზე ჩანს შეკვეთილი ლეპტოპი გატეხილი ეკრანით.",
+              "text_in_image": ""
+            },
+            "audit_refs": [
+              {
+                "event": "",
+                "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "seq": 42,
+                "type": "claim_filed"
+              }
+            ],
+            "built_at": "2026-12-05T10:00:00Z",
+            "claim_id": "clm-1",
+            "claimed_amount": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "delivered_at": "2026-12-05T10:00:00Z",
+            "delivery_events": [
+              {
+                "at": "2026-12-05T10:00:00Z",
+                "note": "",
+                "status": "delivered"
+              }
+            ],
+            "delivery_status": "delivered",
+            "note_ka": "ეკრანი გატეხილია",
+            "order_id": "ord-1",
+            "packet_version": "1",
+            "paid_unit_price": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "photo_media_type": "image/png",
+            "photo_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "product": {
+              "brand": "Lenovo",
+              "category": "laptops",
+              "colour": "black",
+              "image_url": null,
+              "sku": "lap-1",
+              "specs": {
+                "ram": "16GB"
+              },
+              "title_ka": "ლეპტოპი Lenovo ThinkPad T14"
+            },
+            "purchase": {
+              "captured": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              },
+              "cart_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "cart_mandate_id": "cart-1",
+              "intent_mandate_id": "int-1",
+              "payment_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "payment_mandate_id": "pm-1",
+              "payment_provider": "mock",
+              "payment_status": "approved",
+              "purchase_id": "pur-1",
+              "purchase_status": "completed",
+              "refunded": {
+                "amount_minor": 0,
+                "currency": "GEL"
+              },
+              "shop_id": "shop-1"
+            },
+            "qty": 1,
+            "routing_reasons": [
+              {
+                "evidence": {
+                  "amount_minor": 250000,
+                  "cap_minor": 50000
+                },
+                "message_ka": "თანხა ავტომატური დაბრუნების ზღვარს აჭარბებს",
+                "outcome": "deny",
+                "rule_id": "R-REF-AUTO-CAP"
+              }
+            ],
+            "screening": {
+              "checked": true,
+              "clean": false,
+              "image_text_flagged": true,
+              "note_flagged": false,
+              "rule_ids": [
+                "FW-INJ-3"
+              ],
+              "summary_flagged": false
+            },
+            "shop_id": "shop-1"
+          },
+          "paid_unit_price": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "photo_b64": "iVBORw0KGgo=",
+          "photo_media_type": "image/png",
+          "photo_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "qty": 1,
+          "sku": "lap-1"
+        }
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "delivery_events": {
+          "items": {
+            "$ref": "#/$defs/FulfillmentEvent"
+          },
+          "type": "array"
+        },
+        "delivery_status": {
+          "$ref": "#/$defs/FulfillmentStatus"
+        },
+        "filed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClaimKind"
+        },
+        "note_flagged": {
+          "default": false,
+          "type": "boolean"
+        },
+        "note_ka": {
+          "default": "",
+          "maxLength": 2000,
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "packet": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DisputePacket"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "paid_unit_price": {
+          "$ref": "#/$defs/Money"
+        },
+        "photo_b64": {
+          "type": "string"
+        },
+        "photo_media_type": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ],
+          "type": "string"
+        },
+        "photo_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "qty": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sku": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "order_id",
+        "kind",
+        "sku",
+        "qty",
+        "paid_unit_price",
+        "delivery_status",
+        "photo_media_type",
+        "photo_sha256",
+        "photo_b64",
+        "filed_at"
+      ],
+      "title": "ClaimEvidence",
+      "type": "object"
+    },
+    "ClaimKind": {
+      "enum": [
+        "damaged"
+      ],
+      "title": "ClaimKind",
+      "type": "string"
+    },
+    "ClaimProduct": {
+      "additionalProperties": false,
+      "description": "The ordered SKU's catalog data (merchant text: untrusted).",
+      "examples": [
+        {
+          "brand": "Lenovo",
+          "category": "laptops",
+          "colour": "black",
+          "image_url": null,
+          "sku": "lap-1",
+          "specs": {
+            "ram": "16GB"
+          },
+          "title_ka": "ლეპტოპი Lenovo ThinkPad T14"
+        }
+      ],
+      "properties": {
+        "brand": {
+          "default": "",
+          "type": "string"
+        },
+        "category": {
+          "default": "",
+          "type": "string"
+        },
+        "colour": {
+          "default": "",
+          "type": "string"
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sku": {
+          "type": "string"
+        },
+        "specs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "title_ka": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sku"
+      ],
+      "title": "ClaimProduct",
+      "type": "object"
+    },
+    "ClaimPurchaseFacts": {
+      "additionalProperties": false,
+      "description": "Control's view of the purchase behind a claim (returned on damage refund requests).\nMandate ids and hashes only; no card data, no checkout URL, no provider secrets.",
+      "examples": [
+        {
+          "captured": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "cart_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "cart_mandate_id": "cart-1",
+          "intent_mandate_id": "int-1",
+          "payment_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "payment_mandate_id": "pm-1",
+          "payment_provider": "mock",
+          "payment_status": "approved",
+          "purchase_id": "pur-1",
+          "purchase_status": "completed",
+          "refunded": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "shop_id": "shop-1"
+        }
+      ],
+      "properties": {
+        "captured": {
+          "$ref": "#/$defs/Money"
+        },
+        "cart_mandate_hash": {
+          "type": "string"
+        },
+        "cart_mandate_id": {
+          "type": "string"
+        },
+        "intent_mandate_id": {
+          "type": "string"
+        },
+        "payment_mandate_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "payment_mandate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "payment_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "payment_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "purchase_id": {
+          "type": "string"
+        },
+        "purchase_status": {
+          "type": "string"
+        },
+        "refunded": {
+          "$ref": "#/$defs/Money"
+        },
+        "shop_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "purchase_id",
+        "shop_id",
+        "intent_mandate_id",
+        "cart_mandate_id",
+        "cart_mandate_hash",
+        "purchase_status",
+        "captured"
+      ],
+      "title": "ClaimPurchaseFacts",
+      "type": "object"
+    },
+    "ClaimResolve": {
+      "additionalProperties": false,
+      "description": "Operator -> postpurchase POST /internal/claims/{id}/resolve (audited).\n\nclose: needs_review | disputed -> closed. reopen: closed | disputed -> needs_review (human\nqueue), or needs_review -> needs_review with the retry budget reset and ``retry_stage``.",
+      "examples": [
+        {
+          "action": "close",
+          "note": "refunded by phone",
+          "retry_stage": null
+        }
+      ],
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ClaimResolveAction"
+        },
+        "note": {
+          "default": "",
+          "maxLength": 500,
+          "type": "string"
+        },
+        "retry_stage": {
+          "anyOf": [
+            {
+              "enum": [
+                "filed",
+                "route",
+                "forward",
+                "refund"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "ClaimResolve",
+      "type": "object"
+    },
+    "ClaimResolveAction": {
+      "enum": [
+        "close",
+        "reopen"
+      ],
+      "title": "ClaimResolveAction",
+      "type": "string"
+    },
+    "ClaimScreening": {
+      "additionalProperties": false,
+      "description": "Firewall verdicts on a claim's untrusted text: the customer's note, the text the vision\nmodel read in the photo, and the model's own summary. ``clean`` = every non-empty item was\nchecked and judged clean. Firewall unreachable -> checked=False, clean=False (fail closed).",
+      "examples": [
+        {
+          "checked": true,
+          "clean": false,
+          "image_text_flagged": true,
+          "note_flagged": false,
+          "rule_ids": [
+            "FW-INJ-3"
+          ],
+          "summary_flagged": false
+        }
+      ],
+      "properties": {
+        "checked": {
+          "type": "boolean"
+        },
+        "clean": {
+          "type": "boolean"
+        },
+        "image_text_flagged": {
+          "default": false,
+          "type": "boolean"
+        },
+        "note_flagged": {
+          "default": false,
+          "type": "boolean"
+        },
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "summary_flagged": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "checked",
+        "clean"
+      ],
+      "title": "ClaimScreening",
+      "type": "object"
+    },
+    "ClaimStatus": {
+      "description": "Damage-claim lifecycle (D11). Transitions are explicit in postpurchase and tested.\n\nreceived -> assessing -> auto_refunded | refunding | awaiting_store | needs_review\nawaiting_store -> store_accepted | disputed\nstore_accepted -> refunded | refunding | needs_review\nrefunding -> refunded | auto_refunded | needs_review\nneeds_review -> assessing | awaiting_store | store_accepted (automatic retries)\nneeds_review | disputed -> closed (operator resolve); closed | disputed -> needs_review (reopen)\nTerminal for automation: auto_refunded, refunded, disputed, closed.",
+      "enum": [
+        "received",
+        "assessing",
+        "auto_refunded",
+        "awaiting_store",
+        "store_accepted",
+        "refunding",
+        "refunded",
+        "disputed",
+        "needs_review",
+        "closed"
+      ],
+      "title": "ClaimStatus",
+      "type": "string"
+    },
+    "CompleteCheckout": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "id": "co-1",
+          "payment": {
+            "contents": {
+              "amount": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              },
+              "cart_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "checkout_id": "co-1",
+              "paid_at": "2026-12-05T10:00:00Z",
+              "payment_id": "pay-1",
+              "payment_mandate_id": "pm-1",
+              "receipt_id": "rc-1"
+            },
+            "control_signature": "c2lnbmF0dXJlLWV4YW1wbGU",
+            "key_id": "control-k1"
+          }
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "payment": {
+          "$ref": "#/$defs/PaymentReceipt"
+        }
+      },
+      "required": [
+        "id",
+        "payment"
+      ],
+      "title": "CompleteCheckout",
+      "type": "object"
+    },
+    "ContentVerdict": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "confidence": 0.98,
+          "findings": [
+            {
+              "explanation": "ignore previous",
+              "rule_id": "FW-INJ-1",
+              "span": [
+                10,
+                22
+              ]
+            }
+          ],
+          "sanitized_text": "",
+          "source": "shop:3/product:sku-777",
+          "verdict": "malicious"
+        }
+      ],
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "type": "array"
+        },
+        "sanitized_text": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        }
+      },
+      "required": [
+        "source",
+        "verdict",
+        "confidence",
+        "sanitized_text"
+      ],
+      "title": "ContentVerdict",
+      "type": "object"
+    },
+    "DamageRefundEvidence": {
+      "additionalProperties": false,
+      "description": "Evidence on a ``reason=damaged`` refund request (D11). Required for that reason.\n\nauto_triage: control evaluates R-REF-AUTO (all conditions or route to the store).\nstore_accepted: control verifies the shop-signed decision against its pinned key, and that\nit routed this claim to the store before (R-REF-STORE), then R-REF-1/3 apply.",
+      "examples": [
+        {
+          "assessment": {
+            "assessed_at": "2026-12-05T10:00:00Z",
+            "damage_confidence": 90,
+            "damage_type": "screen_crack",
+            "damage_visible": true,
+            "error": null,
+            "match_confidence": 92,
+            "matches_order": true,
+            "model": "gpt-5.5",
+            "status": "ok",
+            "summary_ka": "ფოტოზე ჩანს შეკვეთილი ლეპტოპი გატეხილი ეკრანით.",
+            "text_in_image": ""
+          },
+          "basis": "auto_triage",
+          "claim_id": "clm-1",
+          "delivered_at": "2026-12-05T10:00:00Z",
+          "photo_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "screening": {
+            "checked": true,
+            "clean": true,
+            "image_text_flagged": false,
+            "note_flagged": false,
+            "rule_ids": [],
+            "summary_flagged": false
+          },
+          "store_decision": null
+        }
+      ],
+      "properties": {
+        "assessment": {
+          "$ref": "#/$defs/ClaimAssessment"
+        },
+        "basis": {
+          "$ref": "#/$defs/RefundBasis"
+        },
+        "claim_id": {
+          "type": "string"
+        },
+        "delivered_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "photo_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "screening": {
+          "$ref": "#/$defs/ClaimScreening"
+        },
+        "store_decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignedStoreDecision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "claim_id",
+        "basis",
+        "photo_sha256",
+        "assessment",
+        "screening"
+      ],
+      "title": "DamageRefundEvidence",
+      "type": "object"
+    },
+    "DamageType": {
+      "enum": [
+        "screen_crack",
+        "casing_dent",
+        "scratches",
+        "broken_part",
+        "missing_parts",
+        "liquid_damage",
+        "other",
+        "none",
+        "unclear"
+      ],
+      "title": "DamageType",
+      "type": "string"
+    },
+    "DiffLine": {
+      "additionalProperties": false,
+      "description": "One row of the intent-vs-cart diff shown to the approver.",
+      "examples": [
+        {
+          "cart": "2640.00 GEL",
+          "field": "true_cost",
+          "intent": "2500.00 GEL",
+          "ok": false
+        }
+      ],
+      "properties": {
+        "cart": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "intent": {
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "field",
+        "intent",
+        "cart",
+        "ok"
+      ],
+      "title": "DiffLine",
+      "type": "object"
+    },
+    "DisputePacket": {
+      "additionalProperties": false,
+      "description": "Everything a human needs to decide a claim that control routed to the store (D11).",
+      "examples": [
+        {
+          "assessment": {
+            "assessed_at": "2026-12-05T10:00:00Z",
+            "damage_confidence": 90,
+            "damage_type": "screen_crack",
+            "damage_visible": true,
+            "error": null,
+            "match_confidence": 92,
+            "matches_order": true,
+            "model": "gpt-5.5",
+            "status": "ok",
+            "summary_ka": "ფოტოზე ჩანს შეკვეთილი ლეპტოპი გატეხილი ეკრანით.",
+            "text_in_image": ""
+          },
+          "audit_refs": [
+            {
+              "event": "",
+              "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "seq": 42,
+              "type": "claim_filed"
+            }
+          ],
+          "built_at": "2026-12-05T10:00:00Z",
+          "claim_id": "clm-1",
+          "claimed_amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "delivered_at": "2026-12-05T10:00:00Z",
+          "delivery_events": [
+            {
+              "at": "2026-12-05T10:00:00Z",
+              "note": "",
+              "status": "delivered"
+            }
+          ],
+          "delivery_status": "delivered",
+          "note_ka": "ეკრანი გატეხილია",
+          "order_id": "ord-1",
+          "packet_version": "1",
+          "paid_unit_price": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "photo_media_type": "image/png",
+          "photo_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "product": {
+            "brand": "Lenovo",
+            "category": "laptops",
+            "colour": "black",
+            "image_url": null,
+            "sku": "lap-1",
+            "specs": {
+              "ram": "16GB"
+            },
+            "title_ka": "ლეპტოპი Lenovo ThinkPad T14"
+          },
+          "purchase": {
+            "captured": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "cart_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "cart_mandate_id": "cart-1",
+            "intent_mandate_id": "int-1",
+            "payment_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "payment_mandate_id": "pm-1",
+            "payment_provider": "mock",
+            "payment_status": "approved",
+            "purchase_id": "pur-1",
+            "purchase_status": "completed",
+            "refunded": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "shop_id": "shop-1"
+          },
+          "qty": 1,
+          "routing_reasons": [
+            {
+              "evidence": {
+                "amount_minor": 250000,
+                "cap_minor": 50000
+              },
+              "message_ka": "თანხა ავტომატური დაბრუნების ზღვარს აჭარბებს",
+              "outcome": "deny",
+              "rule_id": "R-REF-AUTO-CAP"
+            }
+          ],
+          "screening": {
+            "checked": true,
+            "clean": false,
+            "image_text_flagged": true,
+            "note_flagged": false,
+            "rule_ids": [
+              "FW-INJ-3"
+            ],
+            "summary_flagged": false
+          },
+          "shop_id": "shop-1"
+        }
+      ],
+      "properties": {
+        "assessment": {
+          "$ref": "#/$defs/ClaimAssessment"
+        },
+        "audit_refs": {
+          "items": {
+            "$ref": "#/$defs/AuditRef"
+          },
+          "type": "array"
+        },
+        "built_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "claim_id": {
+          "type": "string"
+        },
+        "claimed_amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "delivered_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "delivery_events": {
+          "items": {
+            "$ref": "#/$defs/FulfillmentEvent"
+          },
+          "type": "array"
+        },
+        "delivery_status": {
+          "$ref": "#/$defs/FulfillmentStatus"
+        },
+        "note_ka": {
+          "default": "",
+          "maxLength": 2000,
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "packet_version": {
+          "const": "1",
+          "default": "1",
+          "type": "string"
+        },
+        "paid_unit_price": {
+          "$ref": "#/$defs/Money"
+        },
+        "photo_media_type": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ],
+          "type": "string"
+        },
+        "photo_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/ClaimProduct"
+        },
+        "purchase": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimPurchaseFacts"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "qty": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "routing_reasons": {
+          "items": {
+            "$ref": "#/$defs/RuleHit"
+          },
+          "type": "array"
+        },
+        "screening": {
+          "$ref": "#/$defs/ClaimScreening"
+        },
+        "shop_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "order_id",
+        "shop_id",
+        "product",
+        "qty",
+        "paid_unit_price",
+        "claimed_amount",
+        "delivery_status",
+        "photo_sha256",
+        "photo_media_type",
+        "assessment",
+        "screening",
+        "built_at"
+      ],
+      "title": "DisputePacket",
+      "type": "object"
+    },
+    "FinancingBreakdown": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "apr_bp": 0,
+          "down_payment": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "interest": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "monthly_fee_total": {
+            "amount_minor": 30000,
+            "currency": "GEL"
+          },
+          "months": 12,
+          "plan_id": "bnpl-12",
+          "total": {
+            "amount_minor": 31000,
+            "currency": "GEL"
+          },
+          "upfront_fee": {
+            "amount_minor": 1000,
+            "currency": "GEL"
+          }
+        }
+      ],
+      "properties": {
+        "apr_bp": {
+          "type": "integer"
+        },
+        "down_payment": {
+          "$ref": "#/$defs/Money"
+        },
+        "interest": {
+          "$ref": "#/$defs/Money"
+        },
+        "monthly_fee_total": {
+          "$ref": "#/$defs/Money"
+        },
+        "months": {
+          "type": "integer"
+        },
+        "plan_id": {
+          "type": "string"
+        },
+        "total": {
+          "$ref": "#/$defs/Money"
+        },
+        "upfront_fee": {
+          "$ref": "#/$defs/Money"
+        }
+      },
+      "required": [
+        "plan_id",
+        "months",
+        "down_payment",
+        "upfront_fee",
+        "monthly_fee_total",
+        "interest",
+        "total",
+        "apr_bp"
+      ],
+      "title": "FinancingBreakdown",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "explanation": "instruction verb: ignore previous",
+          "rule_id": "FW-INJ-1",
+          "span": [
+            10,
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "explanation": {
+          "type": "string"
+        },
+        "rule_id": {
+          "type": "string"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "[start, end) in normalised text"
+        }
+      },
+      "required": [
+        "rule_id",
+        "explanation"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FlittOrderStatus": {
+      "description": "Flitt ``order_status`` values.",
+      "enum": [
+        "created",
+        "processing",
+        "approved",
+        "declined",
+        "expired",
+        "reversed"
+      ],
+      "title": "FlittOrderStatus",
+      "type": "string"
+    },
+    "Fulfillment": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "damaged": false,
+          "events": [
+            {
+              "at": "2026-12-05T10:00:00Z",
+              "note": "",
+              "status": "shipped"
+            }
+          ],
+          "status": "shipped"
+        }
+      ],
+      "properties": {
+        "damaged": {
+          "default": false,
+          "type": "boolean"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/FulfillmentEvent"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/FulfillmentStatus"
+        }
+      },
+      "title": "Fulfillment",
+      "type": "object"
+    },
+    "FulfillmentEvent": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "at": "2026-12-05T10:00:00Z",
+          "note": "CourierMOCK picked up",
+          "status": "shipped"
+        }
+      ],
+      "properties": {
+        "at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/FulfillmentStatus"
+        }
+      },
+      "required": [
+        "status",
+        "at"
+      ],
+      "title": "FulfillmentEvent",
+      "type": "object"
+    },
+    "FulfillmentStatus": {
+      "enum": [
+        "processing",
+        "shipped",
+        "out_for_delivery",
+        "delivered",
+        "canceled"
+      ],
+      "title": "FulfillmentStatus",
+      "type": "string"
+    },
+    "Hold": {
+      "additionalProperties": false,
+      "description": "A pre-authorisation hold. Contains checkout_url: never show to the agent.",
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "capture_payment_id": null,
+          "captured": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "checkout_url": "http://localhost:8500/v1/mock/checkout/hold-1",
+          "created_at": "2026-12-05T10:00:00Z",
+          "error": null,
+          "expires_at": "2026-12-05T10:15:00Z",
+          "hold_id": "hold-1",
+          "hold_mandate_id": "hm-1",
+          "intent_mandate_id": "int-1",
+          "provider": "mock",
+          "provider_order_id": "gdk-hold-1",
+          "released": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "status": "authorized",
+          "updated_at": "2026-12-05T10:00:00Z"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "capture_payment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "captured": {
+          "$ref": "#/$defs/Money"
+        },
+        "checkout_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "hold_id": {
+          "type": "string"
+        },
+        "hold_mandate_id": {
+          "type": "string"
+        },
+        "intent_mandate_id": {
+          "type": "string"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PaymentProviderName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provider_order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "released": {
+          "$ref": "#/$defs/Money"
+        },
+        "status": {
+          "$ref": "#/$defs/HoldStatus"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hold_id",
+        "hold_mandate_id",
+        "intent_mandate_id",
+        "status",
+        "amount",
+        "created_at",
+        "updated_at",
+        "expires_at"
+      ],
+      "title": "Hold",
+      "type": "object"
+    },
+    "HoldMandate": {
+      "additionalProperties": false,
+      "description": "Control-signed. Payments opens a hold only for one of these.",
+      "examples": [
+        {
+          "contents": {
+            "amount": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "expires_at": "2026-12-05T10:15:00Z",
+            "hold_id": "hold-1",
+            "hold_mandate_id": "hm-1",
+            "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "intent_mandate_id": "int-1",
+            "issued_at": "2026-12-05T10:00:00Z",
+            "nonce": "n-hold-0001",
+            "payee": "gadamkhdeli-platform",
+            "policy_version": "2026-12-05.1",
+            "user_id": "demo-user"
+          },
+          "control_signature": "c2lnbmF0dXJlLWV4YW1wbGU",
+          "key_id": "control-k1"
+        }
+      ],
+      "properties": {
+        "contents": {
+          "$ref": "#/$defs/HoldMandateContents"
+        },
+        "control_signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "key_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "contents"
+      ],
+      "title": "HoldMandate",
+      "type": "object"
+    },
+    "HoldMandateContents": {
+      "additionalProperties": false,
+      "description": "What control signs to open a pre-authorisation hold for a signed intent (D12).\n\namount = the intent budget; payee = the platform merchant account (the shop is paid by the\nplatform after capture). expires_at <= intent_expiry and <= the provider's hold lifetime.",
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "expires_at": "2026-12-05T10:15:00Z",
+          "hold_id": "hold-1",
+          "hold_mandate_id": "hm-1",
+          "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "intent_mandate_id": "int-1",
+          "issued_at": "2026-12-05T10:00:00Z",
+          "nonce": "n-hold-0001",
+          "payee": "gadamkhdeli-platform",
+          "policy_version": "2026-12-05.1",
+          "user_id": "demo-user"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "hold_id": {
+          "type": "string"
+        },
+        "hold_mandate_id": {
+          "type": "string"
+        },
+        "intent_hash": {
+          "type": "string"
+        },
+        "intent_mandate_id": {
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "nonce": {
+          "minLength": 8,
+          "type": "string"
+        },
+        "payee": {
+          "type": "string"
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "user_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "hold_mandate_id",
+        "hold_id",
+        "intent_mandate_id",
+        "intent_hash",
+        "user_id",
+        "payee",
+        "amount",
+        "nonce",
+        "issued_at",
+        "expires_at",
+        "policy_version"
+      ],
+      "title": "HoldMandateContents",
+      "type": "object"
+    },
+    "HoldRelease": {
+      "additionalProperties": false,
+      "description": "Control-signed instruction to release (cancel) a hold. Idempotent at payments.",
+      "examples": [
+        {
+          "contents": {
+            "expires_at": "2026-12-05T10:15:00Z",
+            "hold_id": "hold-1",
+            "hold_mandate_id": "hm-1",
+            "intent_mandate_id": "int-1",
+            "issued_at": "2026-12-05T10:00:00Z",
+            "nonce": "n-release-01",
+            "reason": "revoked",
+            "release_id": "hr-1"
+          },
+          "control_signature": "c2lnbmF0dXJlLWV4YW1wbGU",
+          "key_id": "control-k1"
+        }
+      ],
+      "properties": {
+        "contents": {
+          "$ref": "#/$defs/HoldReleaseContents"
+        },
+        "control_signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "key_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "contents"
+      ],
+      "title": "HoldRelease",
+      "type": "object"
+    },
+    "HoldReleaseContents": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "expires_at": "2026-12-05T10:15:00Z",
+          "hold_id": "hold-1",
+          "hold_mandate_id": "hm-1",
+          "intent_mandate_id": "int-1",
+          "issued_at": "2026-12-05T10:00:00Z",
+          "nonce": "n-release-01",
+          "reason": "revoked",
+          "release_id": "hr-1"
+        }
+      ],
+      "properties": {
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "hold_id": {
+          "type": "string"
+        },
+        "hold_mandate_id": {
+          "type": "string"
+        },
+        "intent_mandate_id": {
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "nonce": {
+          "minLength": 8,
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/HoldReleaseReason"
+        },
+        "release_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "release_id",
+        "hold_id",
+        "hold_mandate_id",
+        "intent_mandate_id",
+        "reason",
+        "nonce",
+        "issued_at",
+        "expires_at"
+      ],
+      "title": "HoldReleaseContents",
+      "type": "object"
+    },
+    "HoldReleaseReason": {
+      "enum": [
+        "revoked",
+        "expired",
+        "fulfilled"
+      ],
+      "title": "HoldReleaseReason",
+      "type": "string"
+    },
+    "HoldStatus": {
+      "description": "Pre-authorisation hold lifecycle (D12).\n\ncreated/processing: waiting for the user on the hosted page; authorized: funds held\n(confirmed via provider status); captured: one capture done, the rest released;\nreleased: cancelled without capture; declined/expired: never held; unavailable: the\nprovider does not support holds (or could not be reached), so D5 redirect applies.",
+      "enum": [
+        "created",
+        "processing",
+        "authorized",
+        "captured",
+        "released",
+        "declined",
+        "expired",
+        "unavailable"
+      ],
+      "title": "HoldStatus",
+      "type": "string"
+    },
+    "InspectRequest": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "items": [
+            {
+              "content": "ლეპტოპი 16GB",
+              "kind": "text",
+              "source": "shop:3/product:sku-777",
+              "structured": {
+                "price_minor": 279900
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/UntrustedContent"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "title": "InspectRequest",
+      "type": "object"
+    },
+    "InspectResponse": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "results": [
+            {
+              "confidence": 0.98,
+              "findings": [
+                {
+                  "explanation": "ignore previous",
+                  "rule_id": "FW-INJ-1",
+                  "span": [
+                    10,
+                    22
+                  ]
+                }
+              ],
+              "sanitized_text": "",
+              "source": "shop:3/product:sku-777",
+              "verdict": "malicious"
+            }
+          ],
+          "rule_version": "fw-1"
+        }
+      ],
+      "properties": {
+        "results": {
+          "items": {
+            "$ref": "#/$defs/ContentVerdict"
+          },
+          "type": "array"
+        },
+        "rule_version": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "results"
+      ],
+      "title": "InspectResponse",
+      "type": "object"
+    },
+    "InstallmentOffer": {
+      "additionalProperties": false,
+      "description": "Installment plan metadata (UCP extension ge.gadamkhdeli.installments).",
+      "examples": [
+        {
+          "apr_bp": 0,
+          "down_payment_minor": 0,
+          "mandatory_addons": [
+            "ins-1"
+          ],
+          "monthly_fee_minor": 2500,
+          "months": 12,
+          "plan_id": "bnpl-12",
+          "provider_name": "BnplRailMOCK",
+          "upfront_fee_minor": 1000
+        }
+      ],
+      "properties": {
+        "apr_bp": {
+          "default": 0,
+          "description": "APR in basis points",
+          "maximum": 100000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "down_payment_minor": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mandatory_addons": {
+          "description": "Addon ids",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "monthly_fee_minor": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "months": {
+          "maximum": 120,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "plan_id": {
+          "type": "string"
+        },
+        "provider_name": {
+          "type": "string"
+        },
+        "upfront_fee_minor": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "plan_id",
+        "provider_name",
+        "months"
+      ],
+      "title": "InstallmentOffer",
+      "type": "object"
+    },
+    "IntentDraft": {
+      "additionalProperties": false,
+      "description": "What the agent or web proposes. Becomes an IntentMandate once id/user are assigned.",
+      "examples": [
+        {
+          "allow_installments": true,
+          "budget_max": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "categories": [
+            "laptops"
+          ],
+          "intent_expiry": "2026-12-06T10:00:00Z",
+          "max_installment_months": 12,
+          "max_quantity": 1,
+          "merchants": [],
+          "mode": "buy_now",
+          "natural_language_description": "სამუშაო ლეპტოპი 2500 ₾-მდე",
+          "requires_refundability": true,
+          "skus": [],
+          "user_cart_confirmation_required": false,
+          "watch": null
+        }
+      ],
+      "properties": {
+        "allow_installments": {
+          "default": false,
+          "type": "boolean"
+        },
+        "budget_max": {
+          "$ref": "#/$defs/Money"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "intent_expiry": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "max_installment_months": {
+          "default": 0,
+          "maximum": 120,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_quantity": {
+          "default": 1,
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "merchants": {
+          "description": "Empty = any registry shop",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mode": {
+          "$ref": "#/$defs/IntentMode"
+        },
+        "natural_language_description": {
+          "type": "string"
+        },
+        "requires_refundability": {
+          "default": true,
+          "type": "boolean"
+        },
+        "skus": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "user_cart_confirmation_required": {
+          "default": false,
+          "type": "boolean"
+        },
+        "watch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WatchSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "natural_language_description",
+        "categories",
+        "budget_max",
+        "intent_expiry"
+      ],
+      "title": "IntentDraft",
+      "type": "object"
+    },
+    "IntentMandate": {
+      "additionalProperties": false,
+      "description": "User-signed intent. Immutable. Lifecycle status lives in IntentRecord, not here.",
+      "examples": [
+        {
+          "allow_installments": true,
+          "budget_max": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "categories": [
+            "laptops"
+          ],
+          "created_at": "2026-12-05T10:00:00Z",
+          "id": "int-1",
+          "intent_expiry": "2026-12-06T10:00:00Z",
+          "max_installment_months": 12,
+          "max_quantity": 1,
+          "merchants": [],
+          "mode": "buy_now",
+          "natural_language_description": "სამუშაო ლეპტოპი 2500 ₾-მდე",
+          "requires_refundability": true,
+          "skus": [],
+          "user_cart_confirmation_required": false,
+          "user_id": "demo-user",
+          "user_signature": {
+            "key_id": "k-1",
+            "signature": "c2lnbmF0dXJlLWV4YW1wbGU"
+          },
+          "watch": null
+        }
+      ],
+      "properties": {
+        "allow_installments": {
+          "default": false,
+          "type": "boolean"
+        },
+        "budget_max": {
+          "$ref": "#/$defs/Money"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "intent_expiry": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "max_installment_months": {
+          "default": 0,
+          "maximum": 120,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_quantity": {
+          "default": 1,
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "merchants": {
+          "description": "Empty = any registry shop",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mode": {
+          "$ref": "#/$defs/IntentMode"
+        },
+        "natural_language_description": {
+          "type": "string"
+        },
+        "requires_refundability": {
+          "default": true,
+          "type": "boolean"
+        },
+        "skus": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "user_cart_confirmation_required": {
+          "default": false,
+          "type": "boolean"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "user_signature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserSignature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "watch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WatchSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "natural_language_description",
+        "categories",
+        "budget_max",
+        "intent_expiry",
+        "id",
+        "user_id",
+        "created_at"
+      ],
+      "title": "IntentMandate",
+      "type": "object"
+    },
+    "IntentMode": {
+      "enum": [
+        "buy_now",
+        "watch"
+      ],
+      "title": "IntentMode",
+      "type": "string"
+    },
+    "IntentRecord": {
+      "additionalProperties": false,
+      "description": "An intent mandate plus its lifecycle status (ARCHITECTURE 5.1).",
+      "examples": [
+        {
+          "mandate": {
+            "allow_installments": true,
+            "budget_max": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "categories": [
+              "laptops"
+            ],
+            "created_at": "2026-12-05T10:00:00Z",
+            "id": "int-1",
+            "intent_expiry": "2026-12-06T10:00:00Z",
+            "max_installment_months": 12,
+            "max_quantity": 1,
+            "merchants": [],
+            "mode": "buy_now",
+            "natural_language_description": "სამუშაო ლეპტოპი 2500 ₾-მდე",
+            "requires_refundability": true,
+            "skus": [],
+            "user_cart_confirmation_required": false,
+            "user_id": "demo-user",
+            "user_signature": {
+              "key_id": "k-1",
+              "signature": "c2lnbmF0dXJlLWV4YW1wbGU"
+            },
+            "watch": null
+          },
+          "status": "active",
+          "updated_at": "2026-12-05T10:00:00Z"
+        }
+      ],
+      "properties": {
+        "mandate": {
+          "$ref": "#/$defs/IntentMandate"
+        },
+        "open_purchase_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "$ref": "#/$defs/IntentStatus"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mandate",
+        "updated_at"
+      ],
+      "title": "IntentRecord",
+      "type": "object"
+    },
+    "IntentStatus": {
+      "enum": [
+        "draft",
+        "active",
+        "watching",
+        "fulfilling",
+        "fulfilled",
+        "revoked",
+        "expired",
+        "discarded"
+      ],
+      "title": "IntentStatus",
+      "type": "string"
+    },
+    "Jwk": {
+      "additionalProperties": false,
+      "description": "Ed25519 public key as a JWK (RFC 8037).",
+      "examples": [
+        {
+          "alg": "EdDSA",
+          "crv": "Ed25519",
+          "kid": "k-1",
+          "kty": "OKP",
+          "use": "sig",
+          "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+        }
+      ],
+      "properties": {
+        "alg": {
+          "const": "EdDSA",
+          "default": "EdDSA",
+          "type": "string"
+        },
+        "crv": {
+          "const": "Ed25519",
+          "default": "Ed25519",
+          "type": "string"
+        },
+        "kid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kty": {
+          "const": "OKP",
+          "default": "OKP",
+          "type": "string"
+        },
+        "use": {
+          "const": "sig",
+          "default": "sig",
+          "type": "string"
+        },
+        "x": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "x"
+      ],
+      "title": "Jwk",
+      "type": "object"
+    },
+    "KeyPair": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "key_id": "11qYAYKxCrfVS_7T",
+          "private_key": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "public_key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+        }
+      ],
+      "properties": {
+        "key_id": {
+          "type": "string"
+        },
+        "private_key": {
+          "type": "string"
+        },
+        "public_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "private_key",
+        "public_key",
+        "key_id"
+      ],
+      "title": "KeyPair",
+      "type": "object"
+    },
+    "LineItem": {
+      "additionalProperties": false,
+      "description": "A priced line in a checkout or cart.",
+      "examples": [
+        {
+          "addon_id": null,
+          "kind": "product",
+          "line_id": "l1",
+          "quantity": 1,
+          "sku": "lap-1",
+          "title_ka": "ლეპტოპი",
+          "unit_price": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          }
+        }
+      ],
+      "properties": {
+        "addon_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "$ref": "#/$defs/LineKind"
+        },
+        "line_id": {
+          "type": "string"
+        },
+        "quantity": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sku": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "title_ka": {
+          "type": "string"
+        },
+        "unit_price": {
+          "$ref": "#/$defs/Money"
+        }
+      },
+      "required": [
+        "line_id",
+        "title_ka",
+        "quantity",
+        "unit_price"
+      ],
+      "title": "LineItem",
+      "type": "object"
+    },
+    "LineItemRequest": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "qty": 1,
+          "sku": "lap-1"
+        }
+      ],
+      "properties": {
+        "qty": {
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "sku": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sku",
+        "qty"
+      ],
+      "title": "LineItemRequest",
+      "type": "object"
+    },
+    "LineKind": {
+      "enum": [
+        "product",
+        "addon",
+        "insurance",
+        "delivery",
+        "fee"
+      ],
+      "title": "LineKind",
+      "type": "string"
+    },
+    "MerchantRecord": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "endpoint": "http://shop-1:8101/mcp",
+          "name": "Mtatsminda Tech (MOCK)",
+          "pinned_key": {
+            "alg": "EdDSA",
+            "crv": "Ed25519",
+            "kid": "shop-1-k1",
+            "kty": "OKP",
+            "use": "sig",
+            "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+          },
+          "shop_id": "shop-1",
+          "status": "active",
+          "trust": "known"
+        }
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pinned_key": {
+          "$ref": "#/$defs/Jwk"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/MerchantStatus"
+        },
+        "trust": {
+          "$ref": "#/$defs/MerchantTrust"
+        }
+      },
+      "required": [
+        "shop_id",
+        "name",
+        "endpoint",
+        "pinned_key"
+      ],
+      "title": "MerchantRecord",
+      "type": "object"
+    },
+    "MerchantStatus": {
+      "enum": [
+        "active",
+        "suspended"
+      ],
+      "title": "MerchantStatus",
+      "type": "string"
+    },
+    "MerchantTrust": {
+      "enum": [
+        "new",
+        "known",
+        "flagged"
+      ],
+      "title": "MerchantTrust",
+      "type": "string"
+    },
+    "Money": {
+      "additionalProperties": false,
+      "description": "Integer minor units (tetri). 1 GEL = 100 tetri. Floats are rejected.",
+      "examples": [
+        {
+          "amount_minor": 250000,
+          "currency": "GEL"
+        }
+      ],
+      "properties": {
+        "amount_minor": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "currency": {
+          "const": "GEL",
+          "default": "GEL",
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount_minor"
+      ],
+      "title": "Money",
+      "type": "object"
+    },
+    "Order": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "checkout_id": "co-1",
+          "created_at": "2026-12-05T10:00:00Z",
+          "fulfillment": {
+            "damaged": false,
+            "events": [],
+            "status": "processing"
+          },
+          "lines": [
+            {
+              "addon_id": null,
+              "kind": "product",
+              "line_id": "l1",
+              "quantity": 1,
+              "sku": "lap-1",
+              "title_ka": "ლეპტოპი",
+              "unit_price": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              }
+            }
+          ],
+          "merchant_id": "shop-1",
+          "order_id": "ord-1",
+          "paid": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          }
+        }
+      ],
+      "properties": {
+        "checkout_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "fulfillment": {
+          "$ref": "#/$defs/Fulfillment"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/LineItem"
+          },
+          "type": "array"
+        },
+        "merchant_id": {
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "paid": {
+          "$ref": "#/$defs/Money"
+        }
+      },
+      "required": [
+        "order_id",
+        "checkout_id",
+        "merchant_id",
+        "lines",
+        "paid",
+        "created_at",
+        "fulfillment"
+      ],
+      "title": "Order",
+      "type": "object"
+    },
+    "OrderWatchCreate": {
+      "additionalProperties": false,
+      "description": "Control -> postpurchase POST /internal/orders after a completed checkout.",
+      "examples": [
+        {
+          "order_id": "ord-1",
+          "paid_unit_price": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "purchase_id": "pur-1",
+          "qty": 1,
+          "shop_id": "shop-1",
+          "sku": "lap-1"
+        }
+      ],
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "paid_unit_price": {
+          "$ref": "#/$defs/Money"
+        },
+        "purchase_id": {
+          "type": "string"
+        },
+        "qty": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id",
+        "shop_id",
+        "sku",
+        "qty",
+        "paid_unit_price",
+        "purchase_id"
+      ],
+      "title": "OrderWatchCreate",
+      "type": "object"
+    },
+    "Payment": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "checkout_url": "https://pay.flitt.com/checkout?token=abc",
+          "created_at": "2026-12-05T10:00:00Z",
+          "expires_at": "2026-12-05T10:15:00Z",
+          "hold_id": null,
+          "payment_id": "pay-1",
+          "payment_mandate_id": "pm-1",
+          "provider": "flitt",
+          "provider_order_id": "gdk-pm-1",
+          "purchase_id": "pur-1",
+          "refunded": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "status": "created",
+          "updated_at": "2026-12-05T10:00:00Z"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "checkout_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "hold_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "payment_id": {
+          "type": "string"
+        },
+        "payment_mandate_id": {
+          "type": "string"
+        },
+        "provider": {
+          "$ref": "#/$defs/PaymentProviderName"
+        },
+        "provider_order_id": {
+          "type": "string"
+        },
+        "purchase_id": {
+          "type": "string"
+        },
+        "refunded": {
+          "$ref": "#/$defs/Money"
+        },
+        "status": {
+          "$ref": "#/$defs/PaymentStatus"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "payment_id",
+        "payment_mandate_id",
+        "purchase_id",
+        "provider",
+        "provider_order_id",
+        "status",
+        "amount",
+        "created_at",
+        "updated_at",
+        "expires_at"
+      ],
+      "title": "Payment",
+      "type": "object"
+    },
+    "PaymentEvent": {
+      "additionalProperties": false,
+      "description": "Emitted by payments to control (signed with the payments key).",
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "event_id": "ev-1",
+          "occurred_at": "2026-12-05T10:00:00Z",
+          "payment_id": "pay-1",
+          "payment_mandate_id": "pm-1",
+          "provider_order_id": "gdk-pm-1",
+          "purchase_id": "pur-1",
+          "refund_id": null,
+          "refunded_total": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "response_code": null,
+          "status": "approved",
+          "type": "paid"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "payment_id": {
+          "type": "string"
+        },
+        "payment_mandate_id": {
+          "type": "string"
+        },
+        "provider_order_id": {
+          "type": "string"
+        },
+        "purchase_id": {
+          "type": "string"
+        },
+        "refund_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "refunded_total": {
+          "$ref": "#/$defs/Money"
+        },
+        "response_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "$ref": "#/$defs/PaymentStatus"
+        },
+        "type": {
+          "$ref": "#/$defs/PaymentEventType"
+        }
+      },
+      "required": [
+        "event_id",
+        "type",
+        "payment_id",
+        "payment_mandate_id",
+        "purchase_id",
+        "provider_order_id",
+        "status",
+        "amount",
+        "occurred_at"
+      ],
+      "title": "PaymentEvent",
+      "type": "object"
+    },
+    "PaymentEventType": {
+      "enum": [
+        "paid",
+        "declined",
+        "expired",
+        "refunded",
+        "partially_refunded",
+        "refund_failed"
+      ],
+      "title": "PaymentEventType",
+      "type": "string"
+    },
+    "PaymentHandler": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "available_instruments": [
+            "card"
+          ],
+          "config": {},
+          "id": "ge.flitt",
+          "version": "1"
+        }
+      ],
+      "properties": {
+        "available_instruments": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "config": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "default": "1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "PaymentHandler",
+      "type": "object"
+    },
+    "PaymentItem": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "label": "ლეპტოპი"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "amount"
+      ],
+      "title": "PaymentItem",
+      "type": "object"
+    },
+    "PaymentMandate": {
+      "additionalProperties": false,
+      "description": "Control-signed, single-use. Payments accepts nothing else.",
+      "examples": [
+        {
+          "contents": {
+            "amount": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "approval_id": null,
+            "cart_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "checkout_id": "co-1",
+            "expires_at": "2026-12-05T10:15:00Z",
+            "hold_id": null,
+            "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "intent_mandate_id": "int-1",
+            "issued_at": "2026-12-05T10:00:00Z",
+            "merchant_id": "shop-1",
+            "nonce": "n-0000001",
+            "payment_mandate_id": "pm-1",
+            "policy_version": "2026-12-05.1",
+            "purchase_id": "pur-1"
+          },
+          "control_signature": "c2lnbmF0dXJlLWV4YW1wbGU",
+          "key_id": "control-k1"
+        }
+      ],
+      "properties": {
+        "contents": {
+          "$ref": "#/$defs/PaymentMandateContents"
+        },
+        "control_signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "key_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "contents"
+      ],
+      "title": "PaymentMandate",
+      "type": "object"
+    },
+    "PaymentMandateContents": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "approval_id": null,
+          "cart_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "checkout_id": "co-1",
+          "expires_at": "2026-12-05T10:15:00Z",
+          "hold_id": null,
+          "intent_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "intent_mandate_id": "int-1",
+          "issued_at": "2026-12-05T10:00:00Z",
+          "merchant_id": "shop-1",
+          "nonce": "n-0000001",
+          "payment_mandate_id": "pm-1",
+          "policy_version": "2026-12-05.1",
+          "purchase_id": "pur-1"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "approval_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cart_mandate_hash": {
+          "type": "string"
+        },
+        "checkout_id": {
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "hold_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "intent_hash": {
+          "type": "string"
+        },
+        "intent_mandate_id": {
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "merchant_id": {
+          "type": "string"
+        },
+        "nonce": {
+          "minLength": 8,
+          "type": "string"
+        },
+        "payment_mandate_id": {
+          "type": "string"
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "purchase_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "payment_mandate_id",
+        "purchase_id",
+        "intent_mandate_id",
+        "intent_hash",
+        "cart_mandate_hash",
+        "checkout_id",
+        "merchant_id",
+        "amount",
+        "nonce",
+        "issued_at",
+        "expires_at",
+        "policy_version"
+      ],
+      "title": "PaymentMandateContents",
+      "type": "object"
+    },
+    "PaymentMode": {
+      "description": "How an authorised purchase is paid (D12).\n\nhold_capture: control captured (or will capture) the amount from the user's hold, with no\nhuman at pay time; hold_wait: waiting for the user to authorise the hold (then capture, or\nfall back to redirect after a timeout); redirect: D5 hosted-page checkout.",
+      "enum": [
+        "hold_capture",
+        "hold_wait",
+        "redirect"
+      ],
+      "title": "PaymentMode",
+      "type": "string"
+    },
+    "PaymentProviderName": {
+      "enum": [
+        "flitt",
+        "mock"
+      ],
+      "title": "PaymentProviderName",
+      "type": "string"
+    },
+    "PaymentReceipt": {
+      "additionalProperties": false,
+      "description": "Control-signed proof of a confirmed payment, handed to the merchant at completion.",
+      "examples": [
+        {
+          "contents": {
+            "amount": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "cart_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "checkout_id": "co-1",
+            "paid_at": "2026-12-05T10:00:00Z",
+            "payment_id": "pay-1",
+            "payment_mandate_id": "pm-1",
+            "receipt_id": "rc-1"
+          },
+          "control_signature": "c2lnbmF0dXJlLWV4YW1wbGU",
+          "key_id": "control-k1"
+        }
+      ],
+      "properties": {
+        "contents": {
+          "$ref": "#/$defs/PaymentReceiptContents"
+        },
+        "control_signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "key_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "contents"
+      ],
+      "title": "PaymentReceipt",
+      "type": "object"
+    },
+    "PaymentReceiptContents": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "cart_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "checkout_id": "co-1",
+          "paid_at": "2026-12-05T10:00:00Z",
+          "payment_id": "pay-1",
+          "payment_mandate_id": "pm-1",
+          "receipt_id": "rc-1"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "cart_mandate_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "type": "string"
+        },
+        "checkout_id": {
+          "type": "string"
+        },
+        "paid_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "payment_id": {
+          "type": "string"
+        },
+        "payment_mandate_id": {
+          "type": "string"
+        },
+        "receipt_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "receipt_id",
+        "payment_id",
+        "payment_mandate_id",
+        "checkout_id",
+        "cart_mandate_hash",
+        "amount",
+        "paid_at"
+      ],
+      "title": "PaymentReceiptContents",
+      "type": "object"
+    },
+    "PaymentRequest": {
+      "additionalProperties": false,
+      "description": "W3C PaymentRequest shape: items and total (total = sum of items).",
+      "examples": [
+        {
+          "items": [
+            {
+              "amount": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              },
+              "label": "ლეპტოპი"
+            }
+          ],
+          "total": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          }
+        }
+      ],
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/PaymentItem"
+          },
+          "type": "array"
+        },
+        "total": {
+          "$ref": "#/$defs/Money"
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ],
+      "title": "PaymentRequest",
+      "type": "object"
+    },
+    "PaymentStatus": {
+      "description": "Our payment state machine: Flitt statuses plus partially_reversed.",
+      "enum": [
+        "created",
+        "processing",
+        "approved",
+        "declined",
+        "expired",
+        "partially_reversed",
+        "reversed"
+      ],
+      "title": "PaymentStatus",
+      "type": "string"
+    },
+    "ProblemDetails": {
+      "additionalProperties": true,
+      "description": "RFC 7807 problem document. Extension members (errors, reason_codes, ...) are allowed.",
+      "examples": [
+        {
+          "detail": "payment mandate pm-1 expired",
+          "instance": "/v1/payments",
+          "reason_codes": [
+            "R-DENY-1"
+          ],
+          "status": 403,
+          "title": "Mandate expired",
+          "trace_id": "4bf92f3577b34da6",
+          "type": "about:blank"
+        }
+      ],
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "instance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "default": "about:blank",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "status"
+      ],
+      "title": "ProblemDetails",
+      "type": "object"
+    },
+    "Product": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "addons": [
+            {
+              "addon_id": "ins-1",
+              "kind": "insurance",
+              "mandatory": false,
+              "price": {
+                "amount_minor": 12000,
+                "currency": "GEL"
+              },
+              "title_ka": "დაზღვევა 12 თვე"
+            }
+          ],
+          "category": "laptops",
+          "delivery": {
+            "amount_minor": 1500,
+            "currency": "GEL"
+          },
+          "description_ka": "სამუშაო ლეპტოპი 16GB RAM",
+          "ext": {
+            "ge.gadamkhdeli.installments": [
+              {
+                "apr_bp": 0,
+                "down_payment_minor": 0,
+                "mandatory_addons": [],
+                "monthly_fee_minor": 2500,
+                "months": 12,
+                "plan_id": "bnpl-12",
+                "provider_name": "BnplRailMOCK",
+                "upfront_fee_minor": 1000
+              }
+            ]
+          },
+          "in_stock": true,
+          "merchant_id": "shop-1",
+          "price": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "sku": "lap-1",
+          "specs": {
+            "ram_gb": "16"
+          },
+          "title_ka": "ლეპტოპი"
+        }
+      ],
+      "properties": {
+        "addons": {
+          "items": {
+            "$ref": "#/$defs/Addon"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "delivery": {
+          "$ref": "#/$defs/Money"
+        },
+        "description_ka": {
+          "default": "",
+          "type": "string"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "in_stock": {
+          "default": true,
+          "type": "boolean"
+        },
+        "merchant_id": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/$defs/Money"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "specs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "title_ka": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sku",
+        "merchant_id",
+        "title_ka",
+        "category",
+        "price"
+      ],
+      "title": "Product",
+      "type": "object"
+    },
+    "ProductSummary": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "category": "laptops",
+          "in_stock": true,
+          "merchant_id": "shop-1",
+          "price": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "sku": "lap-1",
+          "title_ka": "ლეპტოპი"
+        }
+      ],
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "in_stock": {
+          "default": true,
+          "type": "boolean"
+        },
+        "merchant_id": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/$defs/Money"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "title_ka": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sku",
+        "merchant_id",
+        "title_ka",
+        "category",
+        "price"
+      ],
+      "title": "ProductSummary",
+      "type": "object"
+    },
+    "ProviderOrder": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "checkout_url": "https://pay.flitt.com/checkout?token=abc",
+          "order_id": "gdk-pm-1",
+          "provider_payment_id": null
+        }
+      ],
+      "properties": {
+        "checkout_url": {
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "provider_payment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "order_id",
+        "checkout_url"
+      ],
+      "title": "ProviderOrder",
+      "type": "object"
+    },
+    "ProviderReverse": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "order_id": "gdk-pm-1",
+          "reverse_id": "rf-0001",
+          "status": "approved"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "reverse_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RefundStatus"
+        }
+      },
+      "required": [
+        "order_id",
+        "reverse_id",
+        "status",
+        "amount"
+      ],
+      "title": "ProviderReverse",
+      "type": "object"
+    },
+    "ProviderStatus": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "capture_amount": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "order_id": "gdk-pm-1",
+          "raw": {},
+          "response_code": null,
+          "reversal_amount": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "status": "approved"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "capture_amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "raw": {
+          "additionalProperties": true,
+          "description": "Redacted provider payload",
+          "type": "object"
+        },
+        "response_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reversal_amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "status": {
+          "$ref": "#/$defs/FlittOrderStatus"
+        }
+      },
+      "required": [
+        "order_id",
+        "status",
+        "amount"
+      ],
+      "title": "ProviderStatus",
+      "type": "object"
+    },
+    "Purchase": {
+      "additionalProperties": false,
+      "description": "Full purchase record (web view). Contains checkout_url: never show to the agent.",
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "approval_id": null,
+          "cart_mandate": {
+            "contents": {
+              "cart_expiry": "2026-12-05T10:15:00Z",
+              "checkout_id": "co-1",
+              "id": "cart-1",
+              "installment_plan": null,
+              "line_items": [
+                {
+                  "addon_id": null,
+                  "kind": "product",
+                  "line_id": "l1",
+                  "quantity": 1,
+                  "sku": "lap-1",
+                  "title_ka": "ლეპტოპი",
+                  "unit_price": {
+                    "amount_minor": 250000,
+                    "currency": "GEL"
+                  }
+                }
+              ],
+              "merchant_id": "shop-1",
+              "merchant_name": "Mtatsminda Tech (MOCK)",
+              "payment_request": {
+                "items": [
+                  {
+                    "amount": {
+                      "amount_minor": 250000,
+                      "currency": "GEL"
+                    },
+                    "label": "ლეპტოპი"
+                  }
+                ],
+                "total": {
+                  "amount_minor": 250000,
+                  "currency": "GEL"
+                }
+              },
+              "user_cart_confirmation_required": false
+            },
+            "key_id": "shop-1-k1",
+            "merchant_authorization": "c2lnbmF0dXJlLWV4YW1wbGU"
+          },
+          "checkout_id": "co-1",
+          "checkout_url": "https://pay.flitt.com/checkout?token=abc",
+          "created_at": "2026-12-05T10:00:00Z",
+          "intent_mandate_id": "int-1",
+          "order_id": null,
+          "payment_id": "pay-1",
+          "payment_mandate_id": "pm-1",
+          "purchase_id": "pur-1",
+          "reasons": [],
+          "refunded": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "shop_id": "shop-1",
+          "status": "payment_pending",
+          "true_cost": {
+            "addons": [
+              {
+                "addon_id": "ins-1",
+                "amount": {
+                  "amount_minor": 12000,
+                  "currency": "GEL"
+                },
+                "mandatory": true,
+                "title_ka": "დაზღვევა"
+              }
+            ],
+            "addons_total": {
+              "amount_minor": 12000,
+              "currency": "GEL"
+            },
+            "cash_part": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "delivery": {
+              "amount_minor": 1500,
+              "currency": "GEL"
+            },
+            "financing": null,
+            "financing_cost": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "flitt_charge": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "items_total": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "quantity": 1,
+            "true_cost": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "unit_price": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            }
+          },
+          "updated_at": "2026-12-05T10:00:00Z"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "approval_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cart_mandate": {
+          "$ref": "#/$defs/CartMandate"
+        },
+        "checkout_id": {
+          "type": "string"
+        },
+        "checkout_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "hold_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "intent_mandate_id": {
+          "type": "string"
+        },
+        "order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "payment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "payment_mandate_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "payment_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PaymentMode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "purchase_id": {
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/RuleHit"
+          },
+          "type": "array"
+        },
+        "refunded": {
+          "$ref": "#/$defs/Money"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/PurchaseStatus"
+        },
+        "true_cost": {
+          "$ref": "#/$defs/TrueCostBreakdown"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "purchase_id",
+        "intent_mandate_id",
+        "shop_id",
+        "checkout_id",
+        "status",
+        "cart_mandate",
+        "true_cost",
+        "amount",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "Purchase",
+      "type": "object"
+    },
+    "PurchaseAgentView": {
+      "additionalProperties": false,
+      "description": "What the agent may see of a purchase. Deliberately has no checkout_url or payment ids.",
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "approval_id": null,
+          "order_id": null,
+          "purchase_id": "pur-1",
+          "reasons": [],
+          "status": "payment_pending",
+          "true_cost": {
+            "addons": [
+              {
+                "addon_id": "ins-1",
+                "amount": {
+                  "amount_minor": 12000,
+                  "currency": "GEL"
+                },
+                "mandatory": true,
+                "title_ka": "დაზღვევა"
+              }
+            ],
+            "addons_total": {
+              "amount_minor": 12000,
+              "currency": "GEL"
+            },
+            "cash_part": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "delivery": {
+              "amount_minor": 1500,
+              "currency": "GEL"
+            },
+            "financing": null,
+            "financing_cost": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "flitt_charge": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "items_total": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "quantity": 1,
+            "true_cost": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "unit_price": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            }
+          },
+          "updated_at": "2026-12-05T10:00:00Z"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "approval_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "payment_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PaymentMode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "purchase_id": {
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/RuleHit"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/PurchaseStatus"
+        },
+        "true_cost": {
+          "$ref": "#/$defs/TrueCostBreakdown"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "purchase_id",
+        "status",
+        "amount",
+        "true_cost",
+        "updated_at"
+      ],
+      "title": "PurchaseAgentView",
+      "type": "object"
+    },
+    "PurchaseDecision": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "approval_id": "apr-1",
+          "outcome": "approval_required",
+          "purchase_id": "pur-1",
+          "reasons": [
+            {
+              "evidence": {},
+              "message_ka": "ბიუჯეტს 140 ₾-ით აჭარბებს",
+              "outcome": "approve",
+              "rule_id": "R-APP-1"
+            }
+          ],
+          "true_cost": {
+            "addons": [
+              {
+                "addon_id": "ins-1",
+                "amount": {
+                  "amount_minor": 12000,
+                  "currency": "GEL"
+                },
+                "mandatory": true,
+                "title_ka": "დაზღვევა"
+              }
+            ],
+            "addons_total": {
+              "amount_minor": 12000,
+              "currency": "GEL"
+            },
+            "cash_part": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "delivery": {
+              "amount_minor": 1500,
+              "currency": "GEL"
+            },
+            "financing": null,
+            "financing_cost": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "flitt_charge": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "items_total": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "quantity": 1,
+            "true_cost": {
+              "amount_minor": 263500,
+              "currency": "GEL"
+            },
+            "unit_price": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "approval_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "outcome": {
+          "$ref": "#/$defs/PurchaseOutcome"
+        },
+        "payment_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PaymentMode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "purchase_id": {
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/RuleHit"
+          },
+          "type": "array"
+        },
+        "true_cost": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TrueCostBreakdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "purchase_id",
+        "outcome"
+      ],
+      "title": "PurchaseDecision",
+      "type": "object"
+    },
+    "PurchaseOutcome": {
+      "enum": [
+        "authorized",
+        "approval_required",
+        "denied"
+      ],
+      "title": "PurchaseOutcome",
+      "type": "string"
+    },
+    "PurchaseRequest": {
+      "additionalProperties": false,
+      "description": "Agent -> control POST /v1/purchases.",
+      "examples": [
+        {
+          "cart_mandate": {
+            "contents": {
+              "cart_expiry": "2026-12-05T10:15:00Z",
+              "checkout_id": "co-1",
+              "id": "cart-1",
+              "installment_plan": null,
+              "line_items": [
+                {
+                  "addon_id": null,
+                  "kind": "product",
+                  "line_id": "l1",
+                  "quantity": 1,
+                  "sku": "lap-1",
+                  "title_ka": "ლეპტოპი",
+                  "unit_price": {
+                    "amount_minor": 250000,
+                    "currency": "GEL"
+                  }
+                }
+              ],
+              "merchant_id": "shop-1",
+              "merchant_name": "Mtatsminda Tech (MOCK)",
+              "payment_request": {
+                "items": [
+                  {
+                    "amount": {
+                      "amount_minor": 250000,
+                      "currency": "GEL"
+                    },
+                    "label": "ლეპტოპი"
+                  }
+                ],
+                "total": {
+                  "amount_minor": 250000,
+                  "currency": "GEL"
+                }
+              },
+              "user_cart_confirmation_required": false
+            },
+            "key_id": "shop-1-k1",
+            "merchant_authorization": "c2lnbmF0dXJlLWV4YW1wbGU"
+          },
+          "checkout_id": "co-1",
+          "intent_mandate_id": "int-1",
+          "rationale": "ყველაზე დაბალი რეალური ღირებულება",
+          "requested_checkout": {
+            "addon_ids": [],
+            "installment_plan_id": null,
+            "line_items": [
+              {
+                "qty": 1,
+                "sku": "lap-1"
+              }
+            ]
+          },
+          "selected_plan_id": null,
+          "shop_id": "shop-1"
+        }
+      ],
+      "properties": {
+        "cart_mandate": {
+          "$ref": "#/$defs/CartMandate"
+        },
+        "checkout_id": {
+          "type": "string"
+        },
+        "intent_mandate_id": {
+          "type": "string"
+        },
+        "rationale": {
+          "default": "",
+          "type": "string"
+        },
+        "requested_checkout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CheckoutCreate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The CheckoutCreate the agent sent, for the cart diff (R-DENY-6)"
+        },
+        "selected_plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "shop_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent_mandate_id",
+        "shop_id",
+        "checkout_id",
+        "cart_mandate"
+      ],
+      "title": "PurchaseRequest",
+      "type": "object"
+    },
+    "PurchaseStatus": {
+      "enum": [
+        "requested",
+        "denied",
+        "awaiting_approval",
+        "authorized",
+        "payment_pending",
+        "payment_failed",
+        "paid",
+        "completed",
+        "refunding",
+        "partially_refunded",
+        "refunded"
+      ],
+      "title": "PurchaseStatus",
+      "type": "string"
+    },
+    "Refund": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "created_at": "2026-12-05T10:00:00Z",
+          "order_id": "ord-1",
+          "payment_id": "pay-1",
+          "reason": "damaged",
+          "refund_id": "rf-0001",
+          "reverse_id": "rf-0001",
+          "status": "approved"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "payment_id": {
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/RefundReason"
+        },
+        "refund_id": {
+          "type": "string"
+        },
+        "reverse_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RefundStatus"
+        }
+      },
+      "required": [
+        "refund_id",
+        "reverse_id",
+        "payment_id",
+        "order_id",
+        "amount",
+        "reason",
+        "status",
+        "created_at"
+      ],
+      "title": "Refund",
+      "type": "object"
+    },
+    "RefundBasis": {
+      "enum": [
+        "auto_triage",
+        "store_accepted"
+      ],
+      "title": "RefundBasis",
+      "type": "string"
+    },
+    "RefundDecision": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "audit_refs": [
+            {
+              "event": "",
+              "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "seq": 42,
+              "type": "claim_filed"
+            }
+          ],
+          "outcome": "approved",
+          "purchase_facts": {
+            "captured": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "cart_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "cart_mandate_id": "cart-1",
+            "intent_mandate_id": "int-1",
+            "payment_mandate_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "payment_mandate_id": "pm-1",
+            "payment_provider": "mock",
+            "payment_status": "approved",
+            "purchase_id": "pur-1",
+            "purchase_status": "completed",
+            "refunded": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "shop_id": "shop-1"
+          },
+          "reasons": [
+            {
+              "evidence": {},
+              "message_ka": "თანხის დაბრუნება დამტკიცებულია",
+              "outcome": "allow",
+              "rule_id": "R-REF-3"
+            }
+          ],
+          "refund_id": "rf-0001",
+          "refund_status": "approved"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "audit_refs": {
+          "items": {
+            "$ref": "#/$defs/AuditRef"
+          },
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/RefundOutcome"
+        },
+        "purchase_facts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimPurchaseFacts"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/RuleHit"
+          },
+          "type": "array"
+        },
+        "refund_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "refund_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Approved refunds: pending | approved | declined | failed (payments' answer, current on idempotent replays)"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "title": "RefundDecision",
+      "type": "object"
+    },
+    "RefundMandate": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "contents": {
+            "amount": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "approval_id": null,
+            "expires_at": "2026-12-05T10:15:00Z",
+            "issued_at": "2026-12-05T10:00:00Z",
+            "nonce": "n-rf-0001",
+            "order_id": "ord-1",
+            "payment_id": "pay-1",
+            "purchase_id": "pur-1",
+            "reason": "damaged",
+            "refund_id": "rf-0001",
+            "reverse_id": "rf-0001"
+          },
+          "control_signature": "c2lnbmF0dXJlLWV4YW1wbGU",
+          "key_id": "control-k1"
+        }
+      ],
+      "properties": {
+        "contents": {
+          "$ref": "#/$defs/RefundMandateContents"
+        },
+        "control_signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "key_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "contents"
+      ],
+      "title": "RefundMandate",
+      "type": "object"
+    },
+    "RefundMandateContents": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "approval_id": null,
+          "expires_at": "2026-12-05T10:15:00Z",
+          "issued_at": "2026-12-05T10:00:00Z",
+          "nonce": "n-rf-0001",
+          "order_id": "ord-1",
+          "payment_id": "pay-1",
+          "purchase_id": "pur-1",
+          "reason": "damaged",
+          "refund_id": "rf-0001",
+          "reverse_id": "rf-0001"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "approval_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "nonce": {
+          "minLength": 8,
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "payment_id": {
+          "type": "string"
+        },
+        "purchase_id": {
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/RefundReason"
+        },
+        "refund_id": {
+          "type": "string"
+        },
+        "reverse_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "refund_id",
+        "reverse_id",
+        "payment_id",
+        "order_id",
+        "purchase_id",
+        "amount",
+        "reason",
+        "nonce",
+        "issued_at",
+        "expires_at"
+      ],
+      "title": "RefundMandateContents",
+      "type": "object"
+    },
+    "RefundOutcome": {
+      "enum": [
+        "approved",
+        "denied",
+        "route_to_store"
+      ],
+      "title": "RefundOutcome",
+      "type": "string"
+    },
+    "RefundReason": {
+      "enum": [
+        "damaged",
+        "merchant_failure"
+      ],
+      "title": "RefundReason",
+      "type": "string"
+    },
+    "RefundRequest": {
+      "additionalProperties": false,
+      "description": "Postpurchase -> control POST /v1/refunds.",
+      "examples": [
+        {
+          "amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "damage_evidence": {
+            "assessment": {
+              "assessed_at": "2026-12-05T10:00:00Z",
+              "damage_confidence": 90,
+              "damage_type": "screen_crack",
+              "damage_visible": true,
+              "error": null,
+              "match_confidence": 92,
+              "matches_order": true,
+              "model": "gpt-5.5",
+              "status": "ok",
+              "summary_ka": "ფოტოზე ჩანს შეკვეთილი ლეპტოპი გატეხილი ეკრანით.",
+              "text_in_image": ""
+            },
+            "basis": "auto_triage",
+            "claim_id": "clm-1",
+            "delivered_at": "2026-12-05T10:00:00Z",
+            "photo_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "screening": {
+              "checked": true,
+              "clean": true,
+              "image_text_flagged": false,
+              "note_flagged": false,
+              "rule_ids": [],
+              "summary_flagged": false
+            },
+            "store_decision": null
+          },
+          "evidence_ref": "claim:clm-1",
+          "idempotency_key": "claim-clm-1",
+          "order_id": "ord-1",
+          "purchase_id": "pur-1",
+          "reason": "damaged"
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "damage_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DamageRefundEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "idempotency_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Same key returns the same RefundDecision"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "purchase_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "$ref": "#/$defs/RefundReason"
+        }
+      },
+      "required": [
+        "order_id",
+        "amount",
+        "reason"
+      ],
+      "title": "RefundRequest",
+      "type": "object"
+    },
+    "RefundStatus": {
+      "enum": [
+        "pending",
+        "approved",
+        "declined",
+        "failed"
+      ],
+      "title": "RefundStatus",
+      "type": "string"
+    },
+    "RuleHit": {
+      "additionalProperties": false,
+      "description": "A policy or firewall rule that fired (ARCHITECTURE 6).",
+      "examples": [
+        {
+          "evidence": {
+            "ceiling_bp": 12500,
+            "overage_minor": 14000
+          },
+          "message_ka": "ბიუჯეტს 140 ₾-ით აჭარბებს",
+          "outcome": "approve",
+          "rule_id": "R-APP-1"
+        }
+      ],
+      "properties": {
+        "evidence": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "message_ka": {
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/RuleOutcome"
+        },
+        "rule_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "outcome",
+        "message_ka"
+      ],
+      "title": "RuleHit",
+      "type": "object"
+    },
+    "RuleOutcome": {
+      "enum": [
+        "deny",
+        "approve",
+        "allow"
+      ],
+      "title": "RuleOutcome",
+      "type": "string"
+    },
+    "RulesInfo": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "rule_ids": [
+            "FW-INJ-1"
+          ],
+          "rule_version": "fw-1"
+        }
+      ],
+      "properties": {
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rule_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_version",
+        "rule_ids"
+      ],
+      "title": "RulesInfo",
+      "type": "object"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "created_at": "2026-12-05T10:00:00Z",
+          "mandate_id": "int-1",
+          "purchase_id": null,
+          "run_id": "run-1",
+          "status": "running"
+        }
+      ],
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "mandate_id": {
+          "type": "string"
+        },
+        "purchase_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        }
+      },
+      "required": [
+        "run_id",
+        "mandate_id",
+        "status",
+        "created_at"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "RunCreate": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "intent_mandate_id": "int-1"
+        }
+      ],
+      "properties": {
+        "intent_mandate_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent_mandate_id"
+      ],
+      "title": "RunCreate",
+      "type": "object"
+    },
+    "RunEvent": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "data": {
+            "source": "shop:3/product:sku-777"
+          },
+          "run_id": "run-1",
+          "seq": 3,
+          "text_ka": "1 შეთავაზება დაიბლოკა უსაფრთხოების მიზეზით",
+          "ts": "2026-12-05T10:00:00Z",
+          "type": "offer_withheld"
+        }
+      ],
+      "properties": {
+        "data": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "text_ka": {
+          "default": "",
+          "type": "string"
+        },
+        "ts": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/RunEventType"
+        }
+      },
+      "required": [
+        "run_id",
+        "seq",
+        "type",
+        "ts"
+      ],
+      "title": "RunEvent",
+      "type": "object"
+    },
+    "RunEventType": {
+      "enum": [
+        "run_started",
+        "thinking",
+        "tool_call",
+        "tool_result",
+        "offer_found",
+        "offer_withheld",
+        "true_cost",
+        "purchase_requested",
+        "purchase_decision",
+        "ask_user",
+        "message",
+        "run_exhausted",
+        "run_failed",
+        "run_finished"
+      ],
+      "title": "RunEventType",
+      "type": "string"
+    },
+    "RunStatus": {
+      "enum": [
+        "running",
+        "waiting_approval",
+        "watching",
+        "finished",
+        "exhausted",
+        "failed"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "SignedPaymentEvent": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "event": {
+            "amount": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "event_id": "ev-1",
+            "occurred_at": "2026-12-05T10:00:00Z",
+            "payment_id": "pay-1",
+            "payment_mandate_id": "pm-1",
+            "provider_order_id": "gdk-pm-1",
+            "purchase_id": "pur-1",
+            "refund_id": null,
+            "refunded_total": {
+              "amount_minor": 0,
+              "currency": "GEL"
+            },
+            "response_code": null,
+            "status": "approved",
+            "type": "paid"
+          },
+          "key_id": "payments-k1",
+          "signature": "c2lnbmF0dXJlLWV4YW1wbGU"
+        }
+      ],
+      "properties": {
+        "event": {
+          "$ref": "#/$defs/PaymentEvent"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "event",
+        "signature",
+        "key_id"
+      ],
+      "title": "SignedPaymentEvent",
+      "type": "object"
+    },
+    "SignedStoreDecision": {
+      "additionalProperties": false,
+      "description": "Shop-signed store decision. Control verifies it with the shop's pinned key before a\nstore-accepted refund (a decision is a signed record, not a boolean).",
+      "examples": [
+        {
+          "contents": {
+            "claim_id": "clm-1",
+            "claimed_amount": {
+              "amount_minor": 250000,
+              "currency": "GEL"
+            },
+            "decided_at": "2026-12-05T10:00:00Z",
+            "decision": "accepted",
+            "merchant_id": "shop-1",
+            "order_id": "ord-1",
+            "reason_ka": "",
+            "store_claim_id": "sc-1"
+          },
+          "key_id": "shop-1-k1",
+          "merchant_signature": "c2lnbmF0dXJlLWV4YW1wbGU"
+        }
+      ],
+      "properties": {
+        "contents": {
+          "$ref": "#/$defs/StoreDecisionContents"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "merchant_signature": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "contents",
+        "merchant_signature",
+        "key_id"
+      ],
+      "title": "SignedStoreDecision",
+      "type": "object"
+    },
+    "StoreClaimReceipt": {
+      "additionalProperties": false,
+      "description": "Shop -> postpurchase: the shop stored the claim; its staff decide (accept or dispute).",
+      "examples": [
+        {
+          "order_id": "ord-1",
+          "received_at": "2026-12-05T10:00:00Z",
+          "status": "received",
+          "store_claim_id": "sc-1"
+        }
+      ],
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "status": {
+          "default": "received",
+          "type": "string"
+        },
+        "store_claim_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "store_claim_id",
+        "order_id",
+        "received_at"
+      ],
+      "title": "StoreClaimReceipt",
+      "type": "object"
+    },
+    "StoreClaimState": {
+      "enum": [
+        "received",
+        "accepted",
+        "disputed"
+      ],
+      "title": "StoreClaimState",
+      "type": "string"
+    },
+    "StoreClaimStatus": {
+      "additionalProperties": false,
+      "description": "Shop -> postpurchase (MCP get_claim): the store's decision, the source of truth (D3).",
+      "examples": [
+        {
+          "claim_id": "clm-1",
+          "decision": {
+            "contents": {
+              "claim_id": "clm-1",
+              "claimed_amount": {
+                "amount_minor": 250000,
+                "currency": "GEL"
+              },
+              "decided_at": "2026-12-05T10:00:00Z",
+              "decision": "accepted",
+              "merchant_id": "shop-1",
+              "order_id": "ord-1",
+              "reason_ka": "",
+              "store_claim_id": "sc-1"
+            },
+            "key_id": "shop-1-k1",
+            "merchant_signature": "c2lnbmF0dXJlLWV4YW1wbGU"
+          },
+          "order_id": "ord-1",
+          "reason_ka": "",
+          "status": "accepted",
+          "store_claim_id": "sc-1"
+        }
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SignedStoreDecision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "reason_ka": {
+          "default": "",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/StoreClaimState"
+        },
+        "store_claim_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "store_claim_id",
+        "claim_id",
+        "order_id",
+        "status"
+      ],
+      "title": "StoreClaimStatus",
+      "type": "object"
+    },
+    "StoreDecisionContents": {
+      "additionalProperties": false,
+      "description": "What the shop signs (Ed25519, its pinned key) when its staff decide a claim.",
+      "examples": [
+        {
+          "claim_id": "clm-1",
+          "claimed_amount": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "decided_at": "2026-12-05T10:00:00Z",
+          "decision": "accepted",
+          "merchant_id": "shop-1",
+          "order_id": "ord-1",
+          "reason_ka": "",
+          "store_claim_id": "sc-1"
+        }
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "claimed_amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "decided_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/StoreDecisionKind"
+        },
+        "merchant_id": {
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "reason_ka": {
+          "default": "",
+          "maxLength": 1000,
+          "type": "string"
+        },
+        "store_claim_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "store_claim_id",
+        "claim_id",
+        "order_id",
+        "merchant_id",
+        "decision",
+        "claimed_amount",
+        "decided_at"
+      ],
+      "title": "StoreDecisionContents",
+      "type": "object"
+    },
+    "StoreDecisionKind": {
+      "enum": [
+        "accepted",
+        "disputed"
+      ],
+      "title": "StoreDecisionKind",
+      "type": "string"
+    },
+    "Tracking": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "events": [
+            {
+              "at": "2026-12-05T10:00:00Z",
+              "note": "",
+              "status": "shipped"
+            }
+          ],
+          "order_id": "ord-1",
+          "status": "shipped"
+        }
+      ],
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/$defs/FulfillmentEvent"
+          },
+          "type": "array"
+        },
+        "order_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/FulfillmentStatus"
+        }
+      },
+      "required": [
+        "order_id",
+        "status"
+      ],
+      "title": "Tracking",
+      "type": "object"
+    },
+    "TrueCostBreakdown": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "addons": [
+            {
+              "addon_id": "ins-1",
+              "amount": {
+                "amount_minor": 12000,
+                "currency": "GEL"
+              },
+              "mandatory": true,
+              "title_ka": "დაზღვევა"
+            }
+          ],
+          "addons_total": {
+            "amount_minor": 12000,
+            "currency": "GEL"
+          },
+          "cash_part": {
+            "amount_minor": 263500,
+            "currency": "GEL"
+          },
+          "delivery": {
+            "amount_minor": 1500,
+            "currency": "GEL"
+          },
+          "financing": null,
+          "financing_cost": {
+            "amount_minor": 0,
+            "currency": "GEL"
+          },
+          "flitt_charge": {
+            "amount_minor": 263500,
+            "currency": "GEL"
+          },
+          "items_total": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          },
+          "quantity": 1,
+          "true_cost": {
+            "amount_minor": 263500,
+            "currency": "GEL"
+          },
+          "unit_price": {
+            "amount_minor": 250000,
+            "currency": "GEL"
+          }
+        }
+      ],
+      "properties": {
+        "addons": {
+          "items": {
+            "$ref": "#/$defs/AddonCharge"
+          },
+          "type": "array"
+        },
+        "addons_total": {
+          "$ref": "#/$defs/Money"
+        },
+        "cash_part": {
+          "$ref": "#/$defs/Money"
+        },
+        "delivery": {
+          "$ref": "#/$defs/Money"
+        },
+        "financing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FinancingBreakdown"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "financing_cost": {
+          "$ref": "#/$defs/Money"
+        },
+        "flitt_charge": {
+          "$ref": "#/$defs/Money"
+        },
+        "items_total": {
+          "$ref": "#/$defs/Money"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "true_cost": {
+          "$ref": "#/$defs/Money"
+        },
+        "unit_price": {
+          "$ref": "#/$defs/Money"
+        }
+      },
+      "required": [
+        "unit_price",
+        "quantity",
+        "items_total",
+        "delivery",
+        "addons",
+        "addons_total",
+        "cash_part",
+        "financing_cost",
+        "true_cost",
+        "flitt_charge"
+      ],
+      "title": "TrueCostBreakdown",
+      "type": "object"
+    },
+    "TrueCostCandidate": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "addon_ids": [],
+          "plan_id": null,
+          "shop_id": "shop-1",
+          "sku": "lap-1"
+        }
+      ],
+      "properties": {
+        "addon_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "shop_id",
+        "sku"
+      ],
+      "title": "TrueCostCandidate",
+      "type": "object"
+    },
+    "UcpCapability": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "name": "dev.ucp.shopping.checkout",
+          "version": "2026-08-25"
+        }
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "default": "2026-08-25",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "UcpCapability",
+      "type": "object"
+    },
+    "UcpMeta": {
+      "additionalProperties": false,
+      "description": "MCP call metadata: ``ucp-agent`` and (for complete/cancel) ``idempotency-key``.",
+      "examples": [
+        {
+          "idempotency-key": "idem-1",
+          "ucp-agent": "gadamkhdeli-agent/1"
+        }
+      ],
+      "properties": {
+        "idempotency-key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ucp-agent": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ucp-agent"
+      ],
+      "title": "UcpMeta",
+      "type": "object"
+    },
+    "UcpProfile": {
+      "additionalProperties": false,
+      "description": "Served at /.well-known/ucp.",
+      "examples": [
+        {
+          "capabilities": [
+            {
+              "name": "dev.ucp.shopping.checkout",
+              "version": "2026-08-25"
+            }
+          ],
+          "name": "Mtatsminda Tech (MOCK)",
+          "payment_handlers": [
+            {
+              "available_instruments": [
+                "card"
+              ],
+              "config": {},
+              "id": "ge.flitt",
+              "version": "1"
+            }
+          ],
+          "services": [
+            {
+              "endpoint": "http://shop-1:8101/mcp",
+              "name": "dev.ucp.shopping",
+              "transport": "mcp"
+            }
+          ],
+          "shop_id": "shop-1",
+          "signing_keys": [
+            {
+              "alg": "EdDSA",
+              "crv": "Ed25519",
+              "kid": "shop-1-k1",
+              "kty": "OKP",
+              "use": "sig",
+              "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+            }
+          ],
+          "ucp_version": "2026-08-25"
+        }
+      ],
+      "properties": {
+        "capabilities": {
+          "items": {
+            "$ref": "#/$defs/UcpCapability"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "payment_handlers": {
+          "items": {
+            "$ref": "#/$defs/PaymentHandler"
+          },
+          "type": "array"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/$defs/UcpService"
+          },
+          "type": "array"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "signing_keys": {
+          "items": {
+            "$ref": "#/$defs/Jwk"
+          },
+          "type": "array"
+        },
+        "ucp_version": {
+          "default": "2026-08-25",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shop_id",
+        "name",
+        "services",
+        "capabilities"
+      ],
+      "title": "UcpProfile",
+      "type": "object"
+    },
+    "UcpService": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "endpoint": "http://shop-1:8101/mcp",
+          "name": "dev.ucp.shopping",
+          "transport": "mcp"
+        }
+      ],
+      "properties": {
+        "endpoint": {
+          "type": "string"
+        },
+        "name": {
+          "default": "dev.ucp.shopping",
+          "type": "string"
+        },
+        "transport": {
+          "default": "mcp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "endpoint"
+      ],
+      "title": "UcpService",
+      "type": "object"
+    },
+    "UntrustedContent": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "content": "ლეპტოპი 16GB",
+          "kind": "text",
+          "source": "shop:3/product:sku-777",
+          "structured": {
+            "price_minor": 279900
+          }
+        }
+      ],
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/UntrustedKind"
+        },
+        "source": {
+          "type": "string"
+        },
+        "structured": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "source",
+        "content"
+      ],
+      "title": "UntrustedContent",
+      "type": "object"
+    },
+    "UntrustedKind": {
+      "enum": [
+        "text",
+        "image",
+        "cart_line"
+      ],
+      "title": "UntrustedKind",
+      "type": "string"
+    },
+    "UserKeyRegistration": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "public_key_jwk": {
+            "alg": "EdDSA",
+            "crv": "Ed25519",
+            "kid": "k-1",
+            "kty": "OKP",
+            "use": "sig",
+            "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+          },
+          "user_id": "demo-user"
+        }
+      ],
+      "properties": {
+        "public_key_jwk": {
+          "$ref": "#/$defs/Jwk"
+        },
+        "user_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_id",
+        "public_key_jwk"
+      ],
+      "title": "UserKeyRegistration",
+      "type": "object"
+    },
+    "UserSignature": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "key_id": "k-1",
+          "signature": "c2lnbmF0dXJlLWV4YW1wbGU"
+        }
+      ],
+      "properties": {
+        "key_id": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "signature",
+        "key_id"
+      ],
+      "title": "UserSignature",
+      "type": "object"
+    },
+    "Verdict": {
+      "enum": [
+        "clean",
+        "suspicious",
+        "malicious"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "WatchSpec": {
+      "additionalProperties": false,
+      "examples": [
+        {
+          "check_interval_s": 60,
+          "watch_until": "2026-12-12T10:00:00Z"
+        }
+      ],
+      "properties": {
+        "check_interval_s": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "watch_until": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_interval_s",
+        "watch_until"
+      ],
+      "title": "WatchSpec",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contracts"
+}

@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f5f2ea;
+  --card: #fffdf8;
+  --ink: #14213d;
+  --muted: #6b7280;
+  --line: #e4ded0;
+  --brand: #0b6e5c;
+  --brand-ink: #ffffff;
+  --brand-soft: #dff1ec;
+  --amber: #b7791f;
+  --amber-soft: #fbefd5;
+  --red: #b42318;
+  --red-soft: #fde8e6;
+  --blue: #1d4ed8;
+  --blue-soft: #e3ebfd;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-danger: var(--red);
+  --color-danger-soft: var(--red-soft);
+  --color-info: var(--blue);
+  --color-info-soft: var(--blue-soft);
+  --font-sans: var(--font-noto-georgian), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--paper);
+  background-image: radial-gradient(circle at 12% -10%, #e1efe9 0, transparent 40%),
+    radial-gradient(circle at 100% 0%, #f4e6cf 0, transparent 35%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-noto-georgian), system-ui, sans-serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

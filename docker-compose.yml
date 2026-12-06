@@ -1,0 +1,171 @@
+# Gadamkhdeli — all services. `docker compose up --build --wait`
+#
+# Secrets are passed EXPLICITLY per service (interpolated from the shell or the project .env,
+# which compose reads for ${VAR} substitution). There is deliberately no shared `env_file`:
+# the agent must never receive payment credentials or the user-session secret.
+#
+# SERVICE_TOKEN is the shared mesh token (calls to firewall, payments, postpurchase, agent, shops).
+# Control does NOT accept it: each caller of control has its own SERVICE_TOKEN_<NAME>, given only
+# to that service (and to control, which maps token -> service identity).
+x-common-env: &common
+  SERVICE_TOKEN: ${SERVICE_TOKEN:-dev-internal-token}
+  CONTROL_URL: http://control:8300
+  FIREWALL_URL: http://firewall:8400
+  POSTPURCHASE_URL: http://postpurchase:8600
+  AGENT_URL: http://agent:8200
+  MERCHANT_URLS: http://shop-techno:8101,http://shop-gadget:8102,http://shop-bazari:8103
+  MERCHANT_IDS: techno,gadget,bazari
+  DEMO_MODE: ${DEMO_MODE:-true}
+  DATA_DIR: /data
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+x-py-service: &py
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "python", "-c", "import os,urllib.request;urllib.request.urlopen(f'http://localhost:{os.environ[\"PORT\"]}/health',timeout=3)"]
+    interval: 5s
+    timeout: 4s
+    retries: 20
+    start_period: 5s
+
+x-shop: &shop
+  <<: *py
+  build: { context: ., dockerfile: services/merchant/Dockerfile }
+  networks: [edge_net]
+  volumes: ["merchant-data:/data"]
+
+services:
+  shop-techno:
+    <<: *shop
+    environment: { <<: *common, PORT: "8101", SHOP_ID: techno, PUBLIC_URL: "http://shop-techno:8101", STORE_CONSOLE_TOKEN: "${STORE_CONSOLE_TOKEN:-dev-store-console-token}" }
+    ports: ["8101:8101"]
+  shop-gadget:
+    <<: *shop
+    environment: { <<: *common, PORT: "8102", SHOP_ID: gadget, PUBLIC_URL: "http://shop-gadget:8102", STORE_CONSOLE_TOKEN: "${STORE_CONSOLE_TOKEN:-dev-store-console-token}" }
+    ports: ["8102:8102"]
+  shop-bazari:
+    <<: *shop
+    environment: { <<: *common, PORT: "8103", SHOP_ID: bazari, PUBLIC_URL: "http://shop-bazari:8103", STORE_CONSOLE_TOKEN: "${STORE_CONSOLE_TOKEN:-dev-store-console-token}" }
+    ports: ["8103:8103"]
+
+  control:
+    <<: *py
+    build: { context: ., dockerfile: services/control/Dockerfile }
+    environment:
+      <<: *common
+      PORT: "8300"
+      PAYMENTS_URL: http://payments:8500
+      SERVICE_TOKEN_AGENT: ${SERVICE_TOKEN_AGENT:-dev-agent-token}
+      SERVICE_TOKEN_FIREWALL: ${SERVICE_TOKEN_FIREWALL:-dev-firewall-token}
+      SERVICE_TOKEN_PAYMENTS: ${SERVICE_TOKEN_PAYMENTS:-dev-payments-token}
+      SERVICE_TOKEN_POSTPURCHASE: ${SERVICE_TOKEN_POSTPURCHASE:-dev-postpurchase-token}
+      SERVICE_TOKEN_WEB: ${SERVICE_TOKEN_WEB:-dev-web-token}
+      CONTROL_SIGNING_KEY: ${CONTROL_SIGNING_KEY:-}
+      USER_SESSION_SECRET: ${USER_SESSION_SECRET:-dev-user-session-secret}
+      POLICY_OVER_BUDGET_CEILING: ${POLICY_OVER_BUDGET_CEILING:-1.25}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-mock}
+    ports: ["8300:8300"]
+    networks: [edge_net, pay_net]
+    volumes: ["control-data:/data"]
+
+  firewall:
+    <<: *py
+    build: { context: ., dockerfile: services/firewall/Dockerfile }
+    environment:
+      <<: *common
+      PORT: "8400"
+      SERVICE_TOKEN_FIREWALL: ${SERVICE_TOKEN_FIREWALL:-dev-firewall-token}
+      JUDGE_LLM_PROVIDER: ${JUDGE_LLM_PROVIDER:-openai}
+      JUDGE_MODEL: ${JUDGE_MODEL:-gpt-5.4-mini}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ["8400:8400"]
+    networks: [edge_net]
+
+  payments:
+    <<: *py
+    build: { context: ., dockerfile: services/payments/Dockerfile }
+    environment:
+      <<: *common
+      PORT: "8500"
+      SERVICE_TOKEN_PAYMENTS: ${SERVICE_TOKEN_PAYMENTS:-dev-payments-token}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-mock}
+      MOCK_CARD_ON_FILE: ${MOCK_CARD_ON_FILE:-true}
+      FLITT_MERCHANT_ID: ${FLITT_MERCHANT_ID:-}
+      FLITT_PAYMENT_KEY: ${FLITT_PAYMENT_KEY:-}
+      FLITT_CREDIT_PRIVATE_KEY: ${FLITT_CREDIT_PRIVATE_KEY:-}
+      PAYMENTS_PUBLIC_URL: ${PAYMENTS_PUBLIC_URL:-}
+      PAYMENTS_RETURN_URL: ${PAYMENTS_RETURN_URL:-http://localhost:3000/orders}
+      PAYMENTS_SIGNING_KEY: ${PAYMENTS_SIGNING_KEY:-}
+    ports: ["8500:8500"]
+    networks: [pay_net]
+    volumes: ["payments-data:/data"]
+
+  agent:
+    <<: *py
+    build: { context: ., dockerfile: services/agent/Dockerfile }
+    environment:
+      <<: *common
+      PORT: "8200"
+      SERVICE_TOKEN_AGENT: ${SERVICE_TOKEN_AGENT:-dev-agent-token}
+      AGENT_LLM_PROVIDER: ${AGENT_LLM_PROVIDER:-openai}
+      AGENT_MODEL: ${AGENT_MODEL:-gpt-5.5}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports: ["8200:8200"]
+    networks: [edge_net]
+    volumes: ["agent-data:/data"]
+
+  postpurchase:
+    <<: *py
+    build: { context: ., dockerfile: services/postpurchase/Dockerfile }
+    environment:
+      <<: *common
+      PORT: "8600"
+      SERVICE_TOKEN_POSTPURCHASE: ${SERVICE_TOKEN_POSTPURCHASE:-dev-postpurchase-token}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-mock}  # only to refuse dev tokens in flitt mode
+      SHOP_URLS: techno=http://shop-techno:8101,gadget=http://shop-gadget:8102,bazari=http://shop-bazari:8103
+      # D11 vision triage of claim photos (advisory). Live: openai. Deterministic e2e: mock.
+      VISION_PROVIDER: ${VISION_PROVIDER:-openai}
+      VISION_MODEL: ${VISION_MODEL:-gpt-5.5}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports: ["8600:8600"]
+    networks: [edge_net]
+    volumes: ["postpurchase-data:/data"]
+
+  web:
+    build: { context: ., dockerfile: web/Dockerfile }
+    restart: unless-stopped
+    environment:
+      AGENT_URL: http://agent:8200
+      CONTROL_URL: http://control:8300
+      POSTPURCHASE_URL: http://postpurchase:8600
+      PAYMENTS_PUBLIC_URL: ${PAYMENTS_BROWSER_URL:-http://localhost:8500}
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-dev-internal-token}
+      SERVICE_TOKEN_WEB: ${SERVICE_TOKEN_WEB:-dev-web-token}
+      # MOCK store console (claims accept/dispute on the shops): shops + web server only.
+      STORE_CONSOLE_TOKEN: ${STORE_CONSOLE_TOKEN:-dev-store-console-token}
+      USER_SESSION_SECRET: ${USER_SESSION_SECRET:-dev-user-session-secret}
+      MERCHANT_URLS: http://shop-techno:8101,http://shop-gadget:8102,http://shop-bazari:8103
+      MERCHANT_IDS: techno,gadget,bazari
+    ports: ["3000:3000"]
+    networks: [edge_net]
+    depends_on: [control, agent, postpurchase]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+
+networks:
+  # edge_net: everything that talks to shops/agent. pay_net: control <-> payments ONLY.
+  # The agent and postpurchase are not on pay_net, so they cannot even resolve `payments`.
+  edge_net:
+  pay_net:
+
+volumes:
+  merchant-data:
+  control-data:
+  payments-data:
+  agent-data:
+  postpurchase-data:

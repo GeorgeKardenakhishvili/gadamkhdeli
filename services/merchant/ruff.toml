@@ -1,0 +1,4 @@
+extend = "../../pyproject.toml"
+
+[lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S311", "N802", "PT018", "ASYNC210", "E501", "SLF001"]
